@@ -1,29 +1,145 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/nks_background">
-  <include android:id="@+id/toolbar" layout="@layout/view_common_toolbar"/>
-  <androidx.core.widget.NestedScrollView android:id="@+id/scrollContent" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="false" android:clipToPadding="false">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
-      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp" android:background="@drawable/bg_nks_hero">
-        <com.google.android.material.imageview.ShapeableImageView android:id="@+id/imgLogo" android:layout_width="64dp" android:layout_height="64dp" android:src="@drawable/nks_logo" android:scaleType="centerCrop" android:contentDescription="@string/logo_description" app:shapeAppearanceOverlay="@style/ShapeAppearance.Nks.Card"/>
-        <com.google.android.material.textview.MaterialTextView android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_marginBottom="8dp"
-            android:text="@string/intro_kicker" android:letterSpacing="0.08"
-            android:textAppearance="@style/TextAppearance.Nks.Caption" android:textColor="@color/nks_white" />
-        <com.google.android.material.textview.MaterialTextView android:id="@+id/tvIntroTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/intro_title" android:textAppearance="@style/TextAppearance.Nks.Title" android:textColor="@color/nks_white" android:textSize="26sp" android:lineSpacingExtra="5dp"/>
-        <Space android:layout_width="1dp" android:layout_height="12dp"/>
-        <com.google.android.material.textview.MaterialTextView android:id="@+id/tvIntroBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/intro_body" android:textAppearance="@style/TextAppearance.Nks.Body" android:textColor="@color/nks_white"/>
-        <Space android:layout_width="1dp" android:layout_height="12dp"/>
-        <com.google.android.material.imageview.ShapeableImageView android:id="@+id/imgLake" android:layout_width="match_parent" android:layout_height="180dp" android:src="@drawable/nks_lake" android:scaleType="centerCrop" android:contentDescription="@string/lake_description" app:shapeAppearanceOverlay="@style/ShapeAppearance.Nks.Card"/>
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/nks_background">
+
+  <include
+      android:id="@+id/toolbar"
+      layout="@layout/view_common_toolbar" />
+
+  <androidx.core.widget.NestedScrollView
+      android:id="@+id/scrollContent"
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:layout_weight="1"
+      android:fillViewport="false"
+      android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:orientation="vertical"
+          android:padding="20dp"
+          android:background="@drawable/bg_nks_hero">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgLogo"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:src="@drawable/nks_logo"
+            android:scaleType="centerCrop"
+            android:contentDescription="@string/logo_description"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Nks.Card" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="12dp"
+            android:text="@string/intro_kicker"
+            android:letterSpacing="0.1"
+            android:textAppearance="@style/TextAppearance.Nks.Caption"
+            android:textColor="@color/nks_white" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvIntroTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/intro_title"
+            android:textAppearance="@style/TextAppearance.Nks.Title"
+            android:textColor="@color/nks_white"
+            android:textSize="26sp"
+            app:lineHeight="40sp"
+            android:lineSpacingExtra="10dp" />
+
+        <Space
+            android:layout_width="1dp"
+            android:layout_height="16dp" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvIntroBody"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/intro_body"
+            android:textAppearance="@style/TextAppearance.Nks.Body"
+            android:textColor="@color/nks_white"
+            android:lineSpacingExtra="4dp" />
+
+        <Space
+            android:layout_width="1dp"
+            android:layout_height="16dp" />
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgLake"
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:src="@drawable/nks_lake"
+            android:scaleType="centerCrop"
+            android:contentDescription="@string/lake_description"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Nks.Card" />
+
       </LinearLayout>
-      <Space android:layout_width="1dp" android:layout_height="16dp"/>
-      <include android:id="@+id/itemDiary" layout="@layout/view_common_list_item"/>
-      <Space android:layout_width="1dp" android:layout_height="16dp"/>
-      <include android:id="@+id/itemJourney" layout="@layout/view_common_list_item"/>
-      <Space android:layout_width="1dp" android:layout_height="16dp"/>
-      <com.google.android.material.textview.MaterialTextView android:id="@+id/tvLocalNote" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/local_note" android:textAppearance="@style/TextAppearance.Nks.Caption" android:textColor="@color/nks_secondary" android:minHeight="18dp"/>
+
+      <Space
+          android:layout_width="1dp"
+          android:layout_height="16dp" />
+
+      <include
+          android:id="@+id/itemDiary"
+          layout="@layout/view_common_list_item" />
+
+      <Space
+          android:layout_width="1dp"
+          android:layout_height="16dp" />
+
+      <include
+          android:id="@+id/itemJourney"
+          layout="@layout/view_common_list_item" />
+
+      <Space
+          android:layout_width="1dp"
+          android:layout_height="16dp" />
+
+      <com.google.android.material.textview.MaterialTextView
+          android:id="@+id/tvLocalNote"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:minHeight="18dp"
+          android:text="@string/local_note"
+          android:textAppearance="@style/TextAppearance.Nks.Caption"
+          android:textColor="@color/nks_secondary"
+          android:lineSpacingExtra="3dp" />
+
     </LinearLayout>
+
   </androidx.core.widget.NestedScrollView>
-  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="0dp" android:background="@color/nks_white" android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="12dp" android:paddingBottom="20dp">
-    <com.google.android.material.button.MaterialButton android:id="@+id/btnStart" style="@style/Widget.Nks.Button.Primary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/start"/>
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:background="@color/nks_white"
+      android:paddingStart="20dp"
+      android:paddingEnd="20dp"
+      android:paddingTop="12dp"
+      android:paddingBottom="20dp">
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnStart"
+        style="@style/Widget.Nks.Button.Primary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/start" />
+
   </LinearLayout>
+
 </LinearLayout>
