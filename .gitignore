@@ -1,15 +1,31 @@
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+# Gradle
+.gradle/
+build/
+
+# Cau hinh SDK tren tung may
 local.properties
+
+# Android Studio / IntelliJ
+*.iml
+.idea/
+
+# Tep he dieu hanh va log
+.DS_Store
+Thumbs.db
+*.log
+
+# Tep Android tu sinh
+captures/
+.externalNativeBuild/
+.cxx/
+*.aab
+*.apk
+output-metadata.json
+*.hprof
+
+# Khoa ky ung dung
+*.jks
+*.keystore
+
+# Cau hinh Firebase
+google-services.json
