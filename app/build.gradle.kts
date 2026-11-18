@@ -1,4 +1,5 @@
 plugins {
+    id("com.google.devtools.ksp") version "2.3.10"
     alias(libs.plugins.android.application)
 }
 
@@ -33,11 +34,14 @@ android {
 }
 
 dependencies {
+    ksp("androidx.room:room-compiler:2.8.5")
+    testImplementation("org.json:json:20240303")
     implementation("androidx.fragment:fragment-ktx:1.8.9")
     implementation("androidx.navigation:navigation-fragment-ktx:2.9.5")
     implementation("androidx.navigation:navigation-ui-ktx:2.9.5")
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.4")
     implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.9.4")
+    implementation("androidx.room:room-runtime:2.8.5")
 
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
@@ -48,3 +52,4 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
 }
+ksp { arg("room.schemaLocation", "$projectDir/schemas") }
