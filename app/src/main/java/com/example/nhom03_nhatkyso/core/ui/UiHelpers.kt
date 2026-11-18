@@ -11,9 +11,29 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.NavHostFragment
+import com.example.nhom03_nhatkyso.AppContainer
+import com.example.nhom03_nhatkyso.NhatKySoApplication
 import com.example.nhom03_nhatkyso.R
 import com.example.nhom03_nhatkyso.databinding.ViewCommonToolbarBinding
+import com.example.nhom03_nhatkyso.domain.model.UserSession
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+
+fun Fragment.appContainer(): AppContainer =
+    (requireContext().applicationContext as NhatKySoApplication).container
+
+fun Fragment.rootNav(): NavController =
+    (requireActivity().supportFragmentManager.findFragmentById(R.id.nav_host_root)
+        as NavHostFragment).navController
+
+fun Fragment.userSessionOrLogin(): UserSession? {
+    appContainer().session?.let { return it }
+    val nav = rootNav()
+    if (nav.currentDestination?.id != R.id.loginFragment) {
+        nav.navigate(R.id.loginFragment, null,
+            NavOptions.Builder().setPopUpTo(R.id.nav_root, false).setLaunchSingleTop(true).build())
+    }
+    return null
+}
 
 fun <T : ViewModel> viewModelFactory(create: () -> T) = object : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")

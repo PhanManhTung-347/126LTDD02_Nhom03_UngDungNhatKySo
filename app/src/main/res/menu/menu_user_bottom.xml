@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+  <item android:id="@+id/userHomeFragment" android:icon="@drawable/ic_nks_home" android:title="@string/home"/>
+  <item android:id="@+id/userDiaryListFragment" android:icon="@drawable/ic_nks_book" android:title="@string/diary"/>
+  <item android:id="@+id/userMap" android:icon="@drawable/ic_nks_map" android:title="@string/map"/>
+  <item android:id="@+id/userStatistics" android:icon="@drawable/ic_nks_chart" android:title="@string/statistics"/>
+  <item android:id="@+id/userProfile" android:icon="@drawable/ic_nks_user" android:title="@string/profile"/>
+</menu>
