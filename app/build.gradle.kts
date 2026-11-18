@@ -42,6 +42,8 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.4")
     implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.9.4")
     implementation("androidx.room:room-runtime:2.8.5")
+    implementation("androidx.recyclerview:recyclerview:1.4.0")
+    implementation("com.google.android.gms:play-services-location:21.4.0")
 
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
