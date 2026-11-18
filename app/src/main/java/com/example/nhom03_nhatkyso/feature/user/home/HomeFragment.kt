@@ -32,8 +32,6 @@ class HomeFragment : BaseBindingFragment<FragmentUserHomeBinding>(
             DiaryViewModel(appContainer().diaryRepository)
         }
     }
-
-    // Dùng activityViewModels để Home và màn theo dõi chia sẻ cùng một ViewModel.
     private val activityVm: ActivityViewModel by activityViewModels {
         viewModelFactory {
             ActivityViewModel(
