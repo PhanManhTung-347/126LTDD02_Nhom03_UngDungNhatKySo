@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/nks_background">
+  <include android:id="@+id/toolbar" layout="@layout/view_common_toolbar"/>
+  <androidx.core.widget.NestedScrollView android:id="@+id/scrollContent" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="false" android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+      <com.google.android.material.textview.MaterialTextView android:id="@+id/tvPermissionTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/permission_title" android:textAppearance="@style/TextAppearance.Nks.Title" android:minHeight="64dp"/>
+      <Space android:layout_width="1dp" android:layout_height="16dp"/>
+      <com.google.android.material.textview.MaterialTextView android:id="@+id/tvPermissionBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/permission_body" android:textAppearance="@style/TextAppearance.Nks.Body" android:textColor="@color/nks_secondary" android:minHeight="48dp"/>
+      <Space android:layout_width="1dp" android:layout_height="16dp"/>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_nks_card" android:padding="16dp" android:minHeight="80dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+          <com.google.android.material.textview.MaterialTextView android:id="@+id/tvLocationTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/location" android:textAppearance="@style/TextAppearance.Nks.Label" android:minHeight="20dp"/>
+          <Space android:layout_width="1dp" android:layout_height="4dp"/>
+          <com.google.android.material.textview.MaterialTextView android:id="@+id/tvLocationBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/location_body" android:textAppearance="@style/TextAppearance.Nks.Caption" android:textColor="@color/nks_secondary" android:minHeight="18dp"/>
+        </LinearLayout>
+        <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/btnLocation" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginStart="12dp" android:background="?attr/selectableItemBackgroundBorderless" android:paddingTop="8dp" android:paddingBottom="8dp" android:scaleType="fitCenter" app:srcCompat="@drawable/selector_nks_toggle" android:contentDescription="@string/location"/>
+      </LinearLayout>
+      <Space android:layout_width="1dp" android:layout_height="16dp"/>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_nks_card" android:padding="16dp" android:minHeight="80dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+          <com.google.android.material.textview.MaterialTextView android:id="@+id/tvCameraTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/camera" android:textAppearance="@style/TextAppearance.Nks.Label" android:minHeight="20dp"/>
+          <Space android:layout_width="1dp" android:layout_height="4dp"/>
+          <com.google.android.material.textview.MaterialTextView android:id="@+id/tvCameraBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/camera_body" android:textAppearance="@style/TextAppearance.Nks.Caption" android:textColor="@color/nks_secondary" android:minHeight="18dp"/>
+        </LinearLayout>
+        <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/btnCamera" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginStart="12dp" android:background="?attr/selectableItemBackgroundBorderless" android:paddingTop="8dp" android:paddingBottom="8dp" android:scaleType="fitCenter" app:srcCompat="@drawable/selector_nks_toggle" android:contentDescription="@string/camera"/>
+      </LinearLayout>
+      <Space android:layout_width="1dp" android:layout_height="16dp"/>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_nks_card" android:padding="16dp" android:minHeight="80dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+          <com.google.android.material.textview.MaterialTextView android:id="@+id/tvNotificationsTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/notifications" android:textAppearance="@style/TextAppearance.Nks.Label" android:minHeight="20dp"/>
+          <Space android:layout_width="1dp" android:layout_height="4dp"/>
+          <com.google.android.material.textview.MaterialTextView android:id="@+id/tvNotificationsBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/notifications_body" android:textAppearance="@style/TextAppearance.Nks.Caption" android:textColor="@color/nks_secondary" android:minHeight="18dp"/>
+        </LinearLayout>
+        <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/btnNotifications" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginStart="12dp" android:background="?attr/selectableItemBackgroundBorderless" android:paddingTop="8dp" android:paddingBottom="8dp" android:scaleType="fitCenter" app:srcCompat="@drawable/selector_nks_toggle" android:contentDescription="@string/notifications"/>
+      </LinearLayout>
+      <Space android:layout_width="1dp" android:layout_height="16dp"/>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:background="@drawable/bg_nks_soft">
+        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_nks_lock" android:importantForAccessibility="no"/>
+        <Space android:layout_width="1dp" android:layout_height="12dp"/>
+        <com.google.android.material.textview.MaterialTextView android:id="@+id/tvPrivacyNote" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/privacy_note" android:textAppearance="@style/TextAppearance.Nks.Body" android:minHeight="48dp"/>
+      </LinearLayout>
+      <Space android:layout_width="1dp" android:layout_height="16dp"/>
+      <com.google.android.material.button.MaterialButton android:id="@+id/btnLater" style="@style/Widget.Nks.Button.Ghost" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/later"/>
+    </LinearLayout>
+  </androidx.core.widget.NestedScrollView>
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="0dp" android:background="@color/nks_white" android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="12dp" android:paddingBottom="20dp">
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnContinue" style="@style/Widget.Nks.Button.Primary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/continue_label"/>
+  </LinearLayout>
+</LinearLayout>
