@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/toolbarRoot" android:layout_width="match_parent" android:layout_height="@dimen/nks_toolbar_height">
+  <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/btnBack" android:layout_width="@dimen/nks_touch_target" android:layout_height="@dimen/nks_touch_target" android:layout_gravity="start|center_vertical" android:layout_marginStart="12dp" android:background="?attr/selectableItemBackgroundBorderless" android:padding="12dp" app:srcCompat="@drawable/ic_nks_back" android:contentDescription="@string/back"/>
+  <com.google.android.material.textview.MaterialTextView android:id="@+id/tvToolbarTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center_vertical" android:layout_marginStart="68dp" android:layout_marginEnd="60dp" android:textAppearance="@style/TextAppearance.Nks.Heading" tools:text="Tiêu đề màn hình" android:minHeight="26dp" android:maxLines="1" android:ellipsize="end"/>
+  <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/btnAction" android:layout_width="@dimen/nks_touch_target" android:layout_height="@dimen/nks_touch_target" android:layout_gravity="end|center_vertical" android:layout_marginEnd="12dp" android:background="?attr/selectableItemBackgroundBorderless" android:padding="12dp" android:visibility="gone" android:contentDescription="@string/search"/>
+  <FrameLayout android:id="@+id/notificationSlot"
+      android:layout_width="@dimen/nks_touch_target" android:layout_height="@dimen/nks_touch_target"
+      android:layout_gravity="end|center_vertical" android:layout_marginEnd="8dp" android:visibility="gone">
+    <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/btnNotifications"
+        android:layout_width="match_parent" android:layout_height="match_parent" android:padding="12dp"
+        android:background="?attr/selectableItemBackgroundBorderless" app:srcCompat="@drawable/ic_nks_bell"
+        android:contentDescription="@string/notifications" />
+    <View android:id="@+id/unreadDot" android:layout_width="12dp" android:layout_height="12dp"
+        android:layout_gravity="end|top" android:layout_marginEnd="9dp" android:layout_marginTop="8dp"
+        android:background="@drawable/bg_nks_unread_dot" android:importantForAccessibility="no"
+        android:visibility="gone" />
+  </FrameLayout>
+</FrameLayout>

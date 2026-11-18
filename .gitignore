@@ -29,3 +29,7 @@ output-metadata.json
 
 # Cau hinh Firebase
 google-services.json
+# Cau hinh rieng va ban sao tam
+secrets.properties
+.kotlin/
+nks-ui-backup-*/

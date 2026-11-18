@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <dimen name="nks_screen_padding">20dp</dimen>
+  <dimen name="nks_auth_padding">24dp</dimen>
+  <dimen name="nks_gap">16dp</dimen>
+  <dimen name="nks_gap_small">8dp</dimen>
+  <dimen name="nks_toolbar_height">64dp</dimen>
+  <dimen name="nks_button_height">52dp</dimen>
+  <dimen name="nks_touch_target">48dp</dimen>
+  <dimen name="nks_field_height">56dp</dimen>
+  <dimen name="nks_radius_card">16dp</dimen>
+  <dimen name="nks_radius_control">12dp</dimen>
+  <dimen name="nks_radius_share_card">20dp</dimen>
+</resources>
