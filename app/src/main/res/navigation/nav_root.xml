@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/nav_root" app:startDestination="@id/introFragment">
-  <fragment android:id="@+id/introFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
-  <fragment android:id="@+id/permissionFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/introFragment" android:name="com.example.nhom03_nhatkyso.feature.onboarding.IntroFragment" />
+  <fragment android:id="@+id/permissionFragment" android:name="com.example.nhom03_nhatkyso.feature.onboarding.PermissionFragment" />
   <fragment android:id="@+id/loginFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
   <fragment android:id="@+id/registerFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
   <fragment android:id="@+id/forgotPasswordFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
