@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/nav_root" app:startDestination="@id/introFragment">
+  <fragment android:id="@+id/introFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/permissionFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/loginFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/registerFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/forgotPasswordFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/userShellFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/diaryFormFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/diaryDetailFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/activityCreateFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/activityTrackingFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/activityListFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/activityDetailFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/momentListFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/momentFormFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/momentDetailFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/searchFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/profileEditFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/accountFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/profileOverviewFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/settingsFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/diaryReminderFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/appPermissionsFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/activityCategoryListFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/activityCategoryFormFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/securitySettingsFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/dataManagementFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/backupPreviewFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/diaryTrashFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/aboutFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/sharingFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+</navigation>
