@@ -1,4 +1,4 @@
-package com.example.nhom03_nhatkyso.core.auth
+package com.example.nhom03_nhatkyso.feature.auth
 
 import android.app.Activity
 import android.content.Intent
@@ -6,7 +6,7 @@ import com.example.nhom03_nhatkyso.MainActivity
 import com.example.nhom03_nhatkyso.NhatKySoApplication
 import com.example.nhom03_nhatkyso.domain.model.UserRole
 import com.example.nhom03_nhatkyso.domain.model.UserSession
-
+import com.example.nhom03_nhatkyso.feature.admin.AdminActivity
 
 /** Xóa task cũ để ViewModel của tài khoản trước không sống cùng tài khoản mới. */
 object SessionNavigator {

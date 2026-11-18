@@ -19,7 +19,7 @@ class UserShellFragment : BaseBindingFragment<FragmentUserShellBinding>(
         super.onViewCreated(view, savedInstanceState)
         val session = (requireActivity().application as com.example.nhom03_nhatkyso.NhatKySoApplication).container.session
         if (session?.role != com.example.nhom03_nhatkyso.domain.model.UserRole.USER) {
-            com.example.nhom03_nhatkyso.core.auth.SessionNavigator.logout(requireActivity())
+            com.example.nhom03_nhatkyso.feature.auth.SessionNavigator.logout(requireActivity())
             return
         }
         val host = childFragmentManager.findFragmentById(R.id.nav_host_user) as NavHostFragment

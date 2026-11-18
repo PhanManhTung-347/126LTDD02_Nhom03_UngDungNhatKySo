@@ -6,7 +6,7 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.example.nhom03_nhatkyso.R
-import com.example.nhom03_nhatkyso.core.auth.SessionNavigator
+import com.example.nhom03_nhatkyso.feature.auth.SessionNavigator
 import com.example.nhom03_nhatkyso.core.ui.BaseBindingFragment
 import com.example.nhom03_nhatkyso.core.ui.appContainer
 import com.example.nhom03_nhatkyso.core.ui.showMessage
