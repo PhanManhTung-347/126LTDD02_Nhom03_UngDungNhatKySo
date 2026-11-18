@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/nks_background">
+    <include android:id="@+id/toolbar" layout="@layout/view_common_toolbar" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:layout_marginBottom="16dp" android:orientation="vertical" android:padding="20dp" android:background="@drawable/bg_nks_pf_teal" android:layout_marginStart="20dp" android:layout_marginEnd="20dp">
+        <com.google.android.material.textview.MaterialTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Mỗi hoạt động, một màu riêng" android:textAppearance="@style/TextAppearance.Nks.Pf.Heading" />
+        <com.google.android.material.textview.MaterialTextView android:id="@+id/tvCount" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Nhóm hoạt động theo cách của bạn" android:textAppearance="@style/TextAppearance.Nks.Pf.Body" />
+    </LinearLayout>
+    <com.google.android.material.textview.MaterialTextView android:id="@+id/tvError" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:textColor="@color/nks_pf_red" android:visibility="gone" android:textAppearance="@style/TextAppearance.Nks.Pf.Body" android:layout_marginStart="20dp" android:layout_marginEnd="20dp" />
+    <ProgressBar android:id="@+id/progress" android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center_horizontal" android:visibility="gone" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerCategories" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:paddingBottom="8dp" android:clipToPadding="false" android:paddingStart="20dp" android:paddingEnd="20dp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp" android:background="@color/nks_white">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnAdd" style="@style/Widget.Nks.Pf.Button" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Thêm danh mục" />
+    </LinearLayout>
+</LinearLayout>
