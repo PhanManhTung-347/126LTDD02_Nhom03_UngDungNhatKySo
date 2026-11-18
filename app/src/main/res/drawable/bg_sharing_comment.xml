@@ -1,0 +1,4 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/nks_radius_card" />
+    <solid android:color="@color/nks_background" />
+</shape>
