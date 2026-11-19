@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/nks_background">
+    <include android:id="@+id/toolbar" layout="@layout/view_common_toolbar" />
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="20dp">
+            <FrameLayout android:layout_width="match_parent" android:layout_height="180dp"
+                android:background="@drawable/bg_nks_soft">
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/imgPhoto" android:layout_width="match_parent"
+                    android:layout_height="match_parent" android:scaleType="centerCrop"
+                    android:visibility="gone" android:contentDescription="Ảnh khoảnh khắc"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearance.Nks.Card" />
+                <TextView android:id="@+id/tvPhotoHint" android:layout_width="match_parent"
+                    android:layout_height="match_parent" android:gravity="center"
+                    android:text="✦  Chọn bức ảnh bạn muốn giữ lại"
+                    android:textAppearance="@style/TextAppearance.Nks.Body"
+                    android:textColor="@color/nks_accent" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnPickPhoto" style="@style/Widget.Nks.Button.Secondary"
+                    android:layout_width="wrap_content" android:layout_height="48dp"
+                    android:layout_gravity="bottom|end" android:layout_margin="12dp"
+                    android:text="Chọn ảnh" />
+            </FrameLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="22dp" android:text="Tên khoảnh khắc"
+                android:textAppearance="@style/TextAppearance.Nks.Label" />
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilTitle"
+                style="@style/Widget.Nks.Field" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/edtTitle"
+                    android:layout_width="match_parent" android:layout_height="56dp"
+                    android:fontFamily="@font/inter_regular" android:textColor="@color/nks_ink"
+                    android:textSize="15sp" android:padding="16dp"
+                    android:hint="Ví dụ: Bình minh bên hồ" android:inputType="textCapSentences" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="20dp" android:text="Cảm xúc"
+                android:textAppearance="@style/TextAppearance.Nks.Label" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="10dp" android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnHappy"
+                    style="@style/Widget.Nks.Button.Choice" android:minHeight="54dp" android:layout_width="0dp"
+                    android:layout_height="48dp" android:layout_weight="1" android:text="Vui vẻ" />
+                <Space android:layout_width="8dp" android:layout_height="1dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnCalm"
+                    style="@style/Widget.Nks.Button.Choice" android:minHeight="54dp" android:layout_width="0dp"
+                    android:layout_height="48dp" android:layout_weight="1" android:text="Bình yên" />
+                <Space android:layout_width="8dp" android:layout_height="1dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnExcited"
+                    style="@style/Widget.Nks.Button.Choice" android:minHeight="54dp" android:layout_width="0dp"
+                    android:layout_height="48dp" android:layout_weight="1" android:text="Hào hứng" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnTired"
+                    style="@style/Widget.Nks.Button.Choice" android:minHeight="54dp" android:layout_width="0dp"
+                    android:layout_height="48dp" android:layout_weight="1" android:text="Mệt mỏi" />
+                <Space android:layout_width="8dp" android:layout_height="1dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnSad"
+                    style="@style/Widget.Nks.Button.Choice" android:minHeight="54dp" android:layout_width="0dp"
+                    android:layout_height="48dp" android:layout_weight="1" android:text="Buồn" />
+                <Space android:layout_width="8dp" android:layout_height="1dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnAnxious"
+                    style="@style/Widget.Nks.Button.Choice" android:minHeight="54dp" android:layout_width="0dp"
+                    android:layout_height="48dp" android:layout_weight="1" android:text="Lo lắng" />
+            </LinearLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="20dp" android:text="Ghi chú"
+                android:textAppearance="@style/TextAppearance.Nks.Label" />
+            <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Nks.Field"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/edtNote"
+                    android:layout_width="match_parent" android:layout_height="112dp"
+                    android:gravity="top|start" android:inputType="textCapSentences|textMultiLine"
+                    android:fontFamily="@font/inter_regular" android:textColor="@color/nks_ink"
+                    android:textSize="15sp" android:padding="16dp"
+                    android:hint="Điều bạn muốn nhớ về bức ảnh…" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="20dp" android:text="Vị trí GPS · tự động"
+                android:textAppearance="@style/TextAppearance.Nks.Label" />
+            <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Nks.Field"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/edtPlace"
+                    android:layout_width="match_parent" android:layout_height="56dp"
+                    android:fontFamily="@font/inter_regular" android:textColor="@color/nks_ink"
+                    android:textSize="15sp" android:padding="16dp"
+                    android:hint="Tên gợi nhớ hoặc tọa độ hiện tại" android:inputType="textCapWords" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <TextView android:id="@+id/tvLocationStatus" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="10dp"
+                android:text="Đang chờ GPS…" android:textAppearance="@style/TextAppearance.Nks.Caption"
+                android:textColor="@color/nks_green" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnRefreshLocation"
+                style="@style/Widget.Nks.Button.Secondary" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                android:text="⌖  Lấy lại vị trí" />
+            <TextView android:id="@+id/tvDate" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="16dp"
+                android:textAppearance="@style/TextAppearance.Nks.Caption"
+                android:textColor="@color/nks_secondary" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@color/nks_white" android:paddingStart="20dp" android:paddingEnd="20dp"
+        android:paddingTop="12dp" android:paddingBottom="20dp">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnSaveMoment"
+            style="@style/Widget.Nks.Button.Primary" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Lưu khoảnh khắc" />
+    </LinearLayout>
+</LinearLayout>
