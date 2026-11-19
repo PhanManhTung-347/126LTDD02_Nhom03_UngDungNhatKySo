@@ -12,9 +12,9 @@
   <fragment android:id="@+id/activityTrackingFragment" android:name="com.example.nhom03_nhatkyso.feature.user.tracking.ActivityTrackingFragment" />
   <fragment android:id="@+id/activityListFragment" android:name="com.example.nhom03_nhatkyso.feature.user.activity.ActivityListFragment" />
   <fragment android:id="@+id/activityDetailFragment" android:name="com.example.nhom03_nhatkyso.feature.user.activity.ActivityDetailFragment" />
-  <fragment android:id="@+id/momentListFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
-  <fragment android:id="@+id/momentFormFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
-  <fragment android:id="@+id/momentDetailFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/momentListFragment" android:name="com.example.nhom03_nhatkyso.feature.user.moment.MomentListFragment" />
+  <fragment android:id="@+id/momentFormFragment" android:name="com.example.nhom03_nhatkyso.feature.user.moment.MomentFormFragment" />
+  <fragment android:id="@+id/momentDetailFragment" android:name="com.example.nhom03_nhatkyso.feature.user.moment.MomentDetailFragment" />
   <fragment android:id="@+id/searchFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
   <fragment android:id="@+id/profileEditFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
   <fragment android:id="@+id/accountFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
