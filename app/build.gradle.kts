@@ -1,4 +1,5 @@
 plugins {
+    id("com.google.android.libraries.mapsplatform.secrets-gradle-plugin")
     id("com.google.devtools.ksp") version "2.3.10"
     alias(libs.plugins.android.application)
 }
@@ -44,6 +45,7 @@ dependencies {
     implementation("androidx.room:room-runtime:2.8.5")
     implementation("androidx.recyclerview:recyclerview:1.4.0")
     implementation("com.google.android.gms:play-services-location:21.4.0")
+    implementation("com.google.android.gms:play-services-maps:20.0.0")
 
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
@@ -55,3 +57,5 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
 }
 ksp { arg("room.schemaLocation", "$projectDir/schemas") }
+
+secrets { propertiesFileName = "secrets.properties"; defaultPropertiesFileName = "local.defaults.properties" }
