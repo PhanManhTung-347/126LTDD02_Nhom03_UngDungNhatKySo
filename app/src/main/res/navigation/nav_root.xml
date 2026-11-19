@@ -6,8 +6,8 @@
   <fragment android:id="@+id/registerFragment" android:name="com.example.nhom03_nhatkyso.feature.auth.RegisterFragment" />
   <fragment android:id="@+id/forgotPasswordFragment" android:name="com.example.nhom03_nhatkyso.feature.auth.ForgotPasswordFragment" />
   <fragment android:id="@+id/userShellFragment" android:name="com.example.nhom03_nhatkyso.feature.user.UserShellFragment" />
-  <fragment android:id="@+id/diaryFormFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
-  <fragment android:id="@+id/diaryDetailFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/diaryFormFragment" android:name="com.example.nhom03_nhatkyso.feature.user.diary.DiaryFormFragment" />
+  <fragment android:id="@+id/diaryDetailFragment" android:name="com.example.nhom03_nhatkyso.feature.user.diary.DiaryDetailFragment" />
   <fragment android:id="@+id/activityCreateFragment" android:name="com.example.nhom03_nhatkyso.feature.user.activity.ActivityCreateFragment" />
   <fragment android:id="@+id/activityTrackingFragment" android:name="com.example.nhom03_nhatkyso.feature.user.tracking.ActivityTrackingFragment" />
   <fragment android:id="@+id/activityListFragment" android:name="com.example.nhom03_nhatkyso.feature.user.activity.ActivityListFragment" />
