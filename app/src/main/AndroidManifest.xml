@@ -16,6 +16,7 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <activity android:name=".feature.admin.AdminActivity" android:exported="false" android:launchMode="singleTop" android:theme="@style/Theme.Nks.Admin" android:windowSoftInputMode="adjustResize"/>
         <activity android:name=".feature.user.settings.PinSecurityActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>
         <receiver android:name=".core.reminder.DiaryReminderReceiver" android:enabled="true" android:exported="false">
             <intent-filter>

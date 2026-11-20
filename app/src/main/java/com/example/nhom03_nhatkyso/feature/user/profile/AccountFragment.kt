@@ -70,7 +70,7 @@ class AccountFragment : BaseBindingFragment<FragmentUserAccountBinding>(
         if (appContainer().session == null) return
         // Kiểm tra lại lúc xác nhận; không chỉ dựa vào trạng thái lúc mở hộp thoại.
         if (hasActiveActivity()) { showActiveNotice(); return }
-        com.example.nhom03_nhatkyso.core.auth.SessionNavigator.logout(requireActivity())
+        com.example.nhom03_nhatkyso.feature.auth.SessionNavigator.logout(requireActivity())
     }
 
     private fun setupToolbar() = configureToolbar(binding.toolbar, "Tài khoản & thiết bị", large = true)
