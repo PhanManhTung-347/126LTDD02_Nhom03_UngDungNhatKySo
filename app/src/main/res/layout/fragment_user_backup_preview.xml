@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/nks_background">
+    <include android:id="@+id/toolbar" layout="@layout/view_common_toolbar"/>
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:clipToPadding="false">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="20dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="24dp" android:background="@drawable/bg_nks_card_line">
+                <TextView android:layout_width="64dp" android:layout_height="64dp" android:gravity="center"
+                    android:text="⇩" android:textSize="32sp" android:textColor="@color/nks_navy"
+                    android:background="@drawable/bg_nks_soft"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp" android:text="Giữ một bản sao cho riêng bạn"
+                    android:fontFamily="@font/inter_semibold" android:textColor="@color/nks_navy"
+                    android:textSize="24sp"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp" android:text="Bản sao lưu gồm nhật ký, ảnh, hoạt động và hành trình."
+                    android:textAppearance="@style/TextAppearance.Nks.Body"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:orientation="vertical" android:padding="16dp"
+                android:background="@drawable/bg_nks_card_line">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Dữ liệu sẽ sao lưu" android:textAppearance="@style/TextAppearance.Nks.Label"/>
+                <TextView android:id="@+id/tvDataCount" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                    android:text="0 nhật ký · 0 khoảnh khắc · 0 hoạt động"
+                    android:textAppearance="@style/TextAppearance.Nks.Caption"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:orientation="vertical" android:padding="16dp"
+                android:background="@drawable/bg_nks_card_line">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Dung lượng dự kiến" android:textAppearance="@style/TextAppearance.Nks.Label"/>
+                <TextView android:id="@+id/tvEstimated" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="0 KB"
+                    android:textAppearance="@style/TextAppearance.Nks.Caption"/>
+            </LinearLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="20dp" android:text="Sau khi tạo, bạn có thể lưu tệp vào nơi mình chọn trên thiết bị. File chưa được mã hóa."
+                android:textAppearance="@style/TextAppearance.Nks.Body"
+                android:textColor="@color/nks_secondary"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="12dp"
+        android:paddingBottom="20dp" android:background="@color/nks_white">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnCreateBackup"
+            style="@style/Widget.Nks.Button.Primary" android:layout_width="match_parent"
+            android:layout_height="52dp" android:text="Tạo bản sao lưu"
+            app:backgroundTint="@color/nks_navy"/>
+    </FrameLayout>
+</LinearLayout>
