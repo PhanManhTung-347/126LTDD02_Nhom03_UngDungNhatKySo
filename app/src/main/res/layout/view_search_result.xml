@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:clickable="true" android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    app:cardBackgroundColor="@color/nks_white" app:cardCornerRadius="20dp"
+    app:cardElevation="1dp" app:strokeColor="@color/nks_search_border" app:strokeWidth="1dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgCover" android:layout_width="match_parent"
+            android:layout_height="150dp" android:scaleType="centerCrop"
+            android:visibility="gone" android:contentDescription="Ảnh kỷ niệm"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Nks.Card" />
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvType" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            android:fontFamily="@font/inter_semibold" android:textSize="11sp"
+            android:letterSpacing="0.08" android:textColor="@color/nks_search_teal" />
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvTitle" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="5dp"
+            android:maxLines="2" android:ellipsize="end"
+            android:textAppearance="@style/TextAppearance.Nks.Heading" />
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvSubtitle" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="5dp"
+            android:maxLines="2" android:ellipsize="end"
+            android:textAppearance="@style/TextAppearance.Nks.Caption"
+            android:textColor="@color/nks_secondary" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
