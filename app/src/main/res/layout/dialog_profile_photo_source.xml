@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="24dp" android:background="@color/nks_white">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Ảnh đại diện của bạn" android:textAppearance="@style/TextAppearance.Nks.Heading" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" android:text="Chụp ngay hoặc chọn ảnh từ thiết bị."
+        android:textAppearance="@style/TextAppearance.Nks.Body" android:textColor="@color/nks_secondary" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnCamera"
+        style="@style/Widget.Nks.Button.Primary" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="20dp"
+        android:text="Chụp bằng camera" app:icon="@drawable/ic_nks_camera"
+        app:iconTint="@color/nks_white" app:iconSize="20dp" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnGallery"
+        style="@style/Widget.Nks.Button.Secondary" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Chọn ảnh từ máy" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnRemove"
+        style="@style/Widget.Nks.Button.Ghost" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="8dp"
+        android:text="Xóa ảnh đại diện" android:textColor="@color/nks_red" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnDismiss"
+        style="@style/Widget.Nks.Button.Ghost" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="Để sau" android:textColor="@color/nks_secondary" />
+</LinearLayout>

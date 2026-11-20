@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/nks_background">
+    <include android:id="@+id/toolbar" layout="@layout/view_common_toolbar" />
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:clipToPadding="false" android:fillViewport="false">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp" android:background="@drawable/bg_nks_pf_teal">
+                <com.google.android.material.textview.MaterialTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Bạn luôn là người quyết định" android:textAppearance="@style/TextAppearance.Nks.Pf.Heading" />
+                <Space android:layout_width="1dp" android:layout_height="8dp" />
+                <com.google.android.material.textview.MaterialTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Xem quyền hiện tại và thay đổi khi cần. Nhật ký vẫn dùng được nếu bạn chưa bật vị trí." android:textAppearance="@style/TextAppearance.Nks.Pf.Body" />
+            </LinearLayout>
+            <Space android:layout_width="1dp" android:layout_height="24dp" />
+            <com.google.android.material.textview.MaterialTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="QUYỀN TRÊN THIẾT BỊ" android:textAppearance="@style/TextAppearance.Nks.Pf.Label" android:textColor="@color/nks_accent" />
+            <Space android:layout_width="1dp" android:layout_height="10dp" />
+            <include android:id="@+id/itemLocation" layout="@layout/view_common_list_item" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <Space android:layout_width="1dp" android:layout_height="12dp" />
+            <include android:id="@+id/itemGps" layout="@layout/view_common_list_item" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <Space android:layout_width="1dp" android:layout_height="12dp" />
+            <include android:id="@+id/itemPhotos" layout="@layout/view_common_list_item" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <Space android:layout_width="1dp" android:layout_height="12dp" />
+            <include android:id="@+id/itemNotifications" layout="@layout/view_common_list_item" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <Space android:layout_width="1dp" android:layout_height="20dp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp" android:background="@drawable/bg_nks_pf_violet">
+                <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_nks_lock" android:importantForAccessibility="no" />
+                <Space android:layout_width="1dp" android:layout_height="10dp" />
+                <com.google.android.material.textview.MaterialTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Riêng tư theo lựa chọn của bạn" android:textAppearance="@style/TextAppearance.Nks.Pf.Label" />
+                <Space android:layout_width="1dp" android:layout_height="6dp" />
+                <com.google.android.material.textview.MaterialTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Bật quyền vị trí không tự bắt đầu ghi hành trình. Bạn chỉ ghi GPS khi chọn dùng GPS và bắt đầu một hoạt động." android:textAppearance="@style/TextAppearance.Nks.Pf.Body" />
+            </LinearLayout>
+            <Space android:layout_width="1dp" android:layout_height="12dp" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp" android:background="@color/nks_white">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnDone" style="@style/Widget.Nks.Pf.Button.Soft" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Xong" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/nks_background">
+    <include android:id="@+id/toolbar" layout="@layout/view_common_toolbar" />
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:clipToPadding="false" android:fillViewport="false">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp" android:background="@drawable/bg_nks_pf_card">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                        <com.google.android.material.textview.MaterialTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Nhắc mỗi ngày" android:textAppearance="@style/TextAppearance.Nks.Pf.Label" />
+                        <Space android:layout_width="1dp" android:layout_height="5dp" />
+                        <com.google.android.material.textview.MaterialTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Một phút để lưu lại điều đáng nhớ." android:textAppearance="@style/TextAppearance.Nks.Pf.Caption" />
+                    </LinearLayout>
+                    <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchReminder" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp" android:layout_marginStart="12dp" android:contentDescription="Nhắc mỗi ngày" app:thumbTint="@color/nks_s12_switch_thumb" app:trackTint="@color/nks_s12_switch_track" />
+                </LinearLayout>
+            </LinearLayout>
+            <Space android:layout_width="1dp" android:layout_height="16dp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp" android:background="@drawable/bg_nks_pf_hero" android:id="@+id/btnPickTime" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground">
+                <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_nks_clock" app:tint="@color/nks_white" android:importantForAccessibility="no" />
+                <Space android:layout_width="1dp" android:layout_height="16dp" />
+                <com.google.android.material.textview.MaterialTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="GIỜ DÀNH CHO BẠN" android:textAppearance="@style/TextAppearance.Nks.Pf.Caption" android:textColor="#D6EEEA" />
+                <Space android:layout_width="1dp" android:layout_height="8dp" />
+                <com.google.android.material.textview.MaterialTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="21:30" android:textAppearance="@style/TextAppearance.Nks.Pf.Metric" android:id="@+id/tvTime" android:textSize="40sp" app:lineHeight="52sp" android:textColor="@color/nks_white" />
+                <Space android:layout_width="1dp" android:layout_height="4dp" />
+                <com.google.android.material.textview.MaterialTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Mỗi ngày · Chạm để chọn giờ" android:textAppearance="@style/TextAppearance.Nks.Pf.Body" android:textColor="#E4F2EF" />
+            </LinearLayout>
+            <Space android:layout_width="1dp" android:layout_height="16dp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnTime20" style="@style/Widget.Nks.Pf.Button.Soft" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="20:00" android:layout_marginStart="4dp" android:layout_marginEnd="4dp" android:paddingStart="4dp" android:paddingEnd="4dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnTime2130" style="@style/Widget.Nks.Pf.Button.Soft" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="21:30" android:layout_marginStart="4dp" android:layout_marginEnd="4dp" android:paddingStart="4dp" android:paddingEnd="4dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnTime22" style="@style/Widget.Nks.Pf.Button.Soft" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="22:00" android:layout_marginStart="4dp" android:layout_marginEnd="4dp" android:paddingStart="4dp" android:paddingEnd="4dp" />
+            </LinearLayout>
+            <Space android:layout_width="1dp" android:layout_height="24dp" />
+            <com.google.android.material.textview.MaterialTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="LỜI NHẮC CỦA BẠN" android:textAppearance="@style/TextAppearance.Nks.Pf.Label" android:textColor="@color/nks_accent" />
+            <Space android:layout_width="1dp" android:layout_height="10dp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp" android:background="@drawable/bg_nks_pf_teal">
+                <com.google.android.material.textview.MaterialTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Hôm nay của bạn thế nào?" android:textAppearance="@style/TextAppearance.Nks.Pf.Label" />
+                <Space android:layout_width="1dp" android:layout_height="6dp" />
+                <com.google.android.material.textview.MaterialTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Dành một phút lưu lại điều đáng nhớ nhé." android:textAppearance="@style/TextAppearance.Nks.Pf.Body" />
+            </LinearLayout>
+            <Space android:layout_width="1dp" android:layout_height="16dp" />
+            <com.google.android.material.textview.MaterialTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Lời nhắc hiện đang tắt." android:textAppearance="@style/TextAppearance.Nks.Pf.Caption" android:id="@+id/tvStatus" android:accessibilityLiveRegion="polite" />
+            <Space android:layout_width="1dp" android:layout_height="12dp" />
+            <include android:id="@+id/itemPermission" layout="@layout/view_common_list_item" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <Space android:layout_width="1dp" android:layout_height="12dp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnTest" style="@style/Widget.Nks.Pf.Button.Soft" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Gửi thông báo thử" />
+            <Space android:layout_width="1dp" android:layout_height="10dp" />
+            <com.google.android.material.textview.MaterialTextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Thông báo có thể đến muộn khi thiết bị tiết kiệm pin. Giờ nhắc được tính theo giờ địa phương trên điện thoại." android:textAppearance="@style/TextAppearance.Nks.Pf.Caption" />
+            <Space android:layout_width="1dp" android:layout_height="12dp" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp" android:background="@color/nks_white">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnSave" style="@style/Widget.Nks.Pf.Button" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Lưu cài đặt" />
+    </LinearLayout>
+</LinearLayout>

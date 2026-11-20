@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/nks_background">
+    <include android:id="@+id/toolbar" layout="@layout/view_common_toolbar" />
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="20dp">
+            <FrameLayout android:layout_width="match_parent" android:layout_height="120dp"
+                android:background="@drawable/bg_profile_edit_avatar">
+                <FrameLayout android:layout_width="82dp" android:layout_height="82dp"
+                    android:layout_gravity="center" android:clipChildren="false">
+                    <include android:id="@+id/avatar" layout="@layout/view_profile_avatar"
+                        android:layout_width="80dp" android:layout_height="80dp" />
+                    <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/btnAvatar"
+                        android:layout_width="32dp" android:layout_height="32dp"
+                        android:layout_gravity="bottom|end" android:padding="7dp"
+                        android:background="@drawable/bg_profile_camera"
+                        android:contentDescription="Đổi ảnh đại diện"
+                        app:srcCompat="@drawable/ic_nks_camera" app:tint="@color/nks_white" />
+                </FrameLayout>
+            </FrameLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:text="Họ và tên *"
+                android:textAppearance="@style/TextAppearance.Nks.Label" />
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilFullName"
+                style="@style/Widget.Nks.Field" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/edtFullName"
+                    android:layout_width="match_parent" android:layout_height="56dp"
+                    android:padding="16dp" android:fontFamily="@font/inter_regular"
+                    android:textColor="@color/nks_ink" android:textSize="15sp"
+                    android:inputType="textPersonName|textCapWords" android:maxLength="80"
+                    android:hint="Nhập họ và tên" android:autofillHints="personName" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:text="Tên hiển thị"
+                android:textAppearance="@style/TextAppearance.Nks.Label" />
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilDisplayName"
+                style="@style/Widget.Nks.Field" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/edtDisplayName"
+                    android:layout_width="match_parent" android:layout_height="56dp"
+                    android:padding="16dp" android:fontFamily="@font/inter_regular"
+                    android:textColor="@color/nks_ink" android:textSize="15sp"
+                    android:inputType="textCapWords" android:maxLength="80"
+                    android:hint="Tên dùng trong lời chào" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:text="Giới thiệu ngắn"
+                android:textAppearance="@style/TextAppearance.Nks.Label" />
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilBio"
+                style="@style/Widget.Nks.Field" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/edtBio"
+                    android:layout_width="match_parent" android:layout_height="128dp"
+                    android:gravity="top|start" android:padding="16dp"
+                    android:fontFamily="@font/inter_regular" android:textColor="@color/nks_ink"
+                    android:textSize="15sp" android:inputType="textCapSentences|textMultiLine"
+                    android:maxLength="200" android:hint="Một vài điều về bạn…" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:text="Thông tin này chỉ hiển thị trong ứng dụng của bạn."
+                android:textAppearance="@style/TextAppearance.Nks.Caption"
+                android:textColor="@color/nks_secondary" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:background="@color/nks_white"
+        android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="12dp"
+        android:paddingBottom="20dp">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnSaveProfile"
+            style="@style/Widget.Nks.Button.Primary" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Lưu thay đổi" />
+    </LinearLayout>
+</LinearLayout>

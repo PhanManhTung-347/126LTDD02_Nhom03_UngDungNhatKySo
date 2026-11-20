@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/nks_background">
+    <include android:id="@+id/toolbar" layout="@layout/view_common_toolbar"/>
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:clipToPadding="false">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="20dp">
+            <LinearLayout android:id="@+id/emptyPanel" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="20dp" android:background="@drawable/bg_nks_card_line">
+                    <ImageView android:layout_width="64dp" android:layout_height="64dp"
+                        android:padding="18dp" android:background="@drawable/bg_nks_soft"
+                        android:src="@drawable/ic_nks_settings_lock" android:importantForAccessibility="no"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp" android:fontFamily="@font/inter_semibold"
+                        android:textSize="18sp" android:textColor="@color/nks_ink" android:text="Bảo vệ nhật ký của bạn"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp" android:fontFamily="@font/inter_regular"
+                        android:textSize="15sp" android:textColor="@color/nks_secondary"
+                        android:text="Tạo mã PIN gồm 6 chữ số để yêu cầu xác thực khi mở ứng dụng."/>
+                </LinearLayout>
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnCreate"
+                    style="@style/Widget.Nks.Button.Primary" android:layout_width="match_parent"
+                    android:layout_height="52dp" android:layout_marginTop="16dp"
+                    android:text="Tạo mã PIN" app:backgroundTint="@color/nks_navy"/>
+            </LinearLayout>
+            <LinearLayout android:id="@+id/activePanel" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="20dp" android:background="@drawable/bg_nks_card_line">
+                    <ImageView android:layout_width="64dp" android:layout_height="64dp"
+                        android:padding="18dp" android:background="@drawable/bg_nks_soft"
+                        android:src="@drawable/ic_nks_settings_lock" android:importantForAccessibility="no"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp" android:text="Khóa ứng dụng đã bật"
+                        android:fontFamily="@font/inter_semibold" android:textSize="18sp"
+                        android:textColor="@color/nks_ink"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp" android:text="Mã PIN 6 chữ số bảo vệ quyền truy cập nhật ký trên thiết bị này."
+                        android:fontFamily="@font/inter_regular" android:textSize="15sp"
+                        android:textColor="@color/nks_secondary"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp" android:background="@drawable/bg_nks_card_line"
+                    android:padding="16dp" android:gravity="center_vertical">
+                    <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+                        android:layout_height="wrap_content" android:orientation="vertical">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:text="Khóa khi rời ứng dụng" android:textAppearance="@style/TextAppearance.Nks.Label"/>
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp" android:text="Yêu cầu xác thực khi mở lại ứng dụng."
+                            android:textAppearance="@style/TextAppearance.Nks.Caption"/>
+                    </LinearLayout>
+                    <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchLeave"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp" android:contentDescription="Khóa khi rời ứng dụng"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" android:background="@drawable/bg_nks_card_line"
+                    android:padding="16dp" android:gravity="center_vertical">
+                    <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+                        android:layout_height="wrap_content" android:orientation="vertical">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:text="Mở bằng sinh trắc học" android:textAppearance="@style/TextAppearance.Nks.Label"/>
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp" android:text="Dùng sinh trắc học của thiết bị."
+                            android:textAppearance="@style/TextAppearance.Nks.Caption"/>
+                    </LinearLayout>
+                    <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchBiometric"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp" android:contentDescription="Mở bằng sinh trắc học"/>
+                </LinearLayout>
+                <TextView android:id="@+id/btnChange" android:layout_width="match_parent"
+                    android:layout_height="80dp" android:layout_marginTop="12dp" android:padding="16dp"
+                    android:gravity="center_vertical" android:background="@drawable/bg_nks_card_line"
+                    android:foreground="?attr/selectableItemBackground" android:clickable="true"
+                    android:focusable="true" android:fontFamily="@font/inter_semibold"
+                    android:text="Đổi mã PIN    ›\nXác thực mã hiện tại trước khi đổi"
+                    android:textSize="14sp" android:textColor="@color/nks_ink"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp" android:orientation="vertical" android:padding="12dp"
+                    android:background="@drawable/bg_nks_soft">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="Quyền riêng tư trên thiết bị" android:textAppearance="@style/TextAppearance.Nks.Label"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp" android:textAppearance="@style/TextAppearance.Nks.Caption"
+                        android:text="Nội dung được ẩn trên màn hình khóa. Dữ liệu nhật ký vẫn lưu trên thiết bị, không đồng bộ lên cloud."/>
+                </LinearLayout>
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnLockNow"
+                    style="@style/Widget.Nks.Button.Secondary" android:layout_width="match_parent"
+                    android:layout_height="52dp" android:layout_marginTop="16dp" android:text="Khóa ngay"
+                    app:backgroundTint="@color/nks_soft"/>
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnDisable"
+                    style="@style/Widget.Nks.Button.Ghost" android:layout_width="match_parent"
+                    android:layout_height="52dp" android:layout_marginTop="8dp" android:text="Tắt khóa ứng dụng"
+                    android:textColor="@color/nks_settings_danger" app:backgroundTint="@color/nks_background"/>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>
