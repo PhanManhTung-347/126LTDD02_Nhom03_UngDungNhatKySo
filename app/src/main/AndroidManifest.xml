@@ -16,6 +16,7 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <activity android:name=".feature.user.settings.PinSecurityActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>
         <receiver android:name=".core.reminder.DiaryReminderReceiver" android:enabled="true" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
