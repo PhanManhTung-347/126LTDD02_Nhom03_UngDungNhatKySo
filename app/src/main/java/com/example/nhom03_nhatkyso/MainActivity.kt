@@ -59,6 +59,17 @@ class MainActivity : AppCompatActivity() {
         // Che NavHost trước lần vẽ đầu nếu app đang khóa.
         binding.appContent.visibility = if (unlocked) View.VISIBLE else View.INVISIBLE
         setContentView(binding.root)
+        findViewById<android.widget.FrameLayout>(R.id.main).addView(
+            android.widget.Button(this).apply {
+                text = "Test Admin"
+                setOnClickListener {
+                    startActivity(android.content.Intent(this@MainActivity,
+                        com.example.nhom03_nhatkyso.feature.admin.AdminActivity::class.java))
+                }
+            }, android.widget.FrameLayout.LayoutParams(-2, -2).apply {
+                gravity = android.view.Gravity.BOTTOM or android.view.Gravity.END
+            })
+
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
