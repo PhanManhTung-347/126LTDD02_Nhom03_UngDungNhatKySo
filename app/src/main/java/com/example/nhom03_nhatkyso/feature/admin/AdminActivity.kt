@@ -27,12 +27,8 @@ class AdminActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        (application as com.example.nhom03_nhatkyso.NhatKySoApplication).container.session =
-            com.example.nhom03_nhatkyso.domain.model.UserSession(
-                "admin.demo", "Quản trị viên", DemoAdminAuth.EMAIL,
-                com.example.nhom03_nhatkyso.domain.model.UserRole.ADMIN, isLocal = true)
         if (!AdminDemoAccess.allowed(this)) {
-            com.example.nhom03_nhatkyso.feature.auth.SessionNavigator.logout(this)
+            com.example.nhom03_nhatkyso.core.auth.SessionNavigator.logout(this)
             return
         }
         enableEdgeToEdge()
@@ -70,7 +66,7 @@ class AdminActivity : AppCompatActivity() {
     private fun back() {
         if (!vm.back()) {
             if (vm.route.value == "otp") {
-                com.example.nhom03_nhatkyso.feature.auth.SessionNavigator.logout(this)
+                com.example.nhom03_nhatkyso.core.auth.SessionNavigator.logout(this)
             } else if (vm.route.value != "dashboard") vm.go("dashboard", true)
             else moveTaskToBack(true)
         }
@@ -88,7 +84,7 @@ class AdminActivity : AppCompatActivity() {
 
     private fun showRoute(route: String) {
         if (route == "login" || route == "recover") {
-            com.example.nhom03_nhatkyso.feature.auth.SessionNavigator.logout(this)
+            com.example.nhom03_nhatkyso.core.auth.SessionNavigator.logout(this)
             return
         }
         if (supportFragmentManager.isStateSaved) return
@@ -134,8 +130,8 @@ class AdminActivity : AppCompatActivity() {
     }
 
     private fun page(route: String): Fragment = when (route.substringBefore('/')) {
-        "login" -> com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment()
-        "otp" -> com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment()
+        "login" -> AdminLoginFragment()
+        "otp" -> AdminOtpFragment()
         "recover" -> AdminRecoverFragment()
         "dashboard" -> AdminDashboardFragment()
         "users" -> AdminUsersFragment()
@@ -144,12 +140,12 @@ class AdminActivity : AppCompatActivity() {
         "backups" -> AdminBackupsFragment()
         "backup" -> AdminBackupDetailFragment()
         "history" -> AdminHistoryFragment()
-        "stats" -> com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment()
-        "system" -> com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment()
+        "stats" -> AdminStatsFragment()
+        "system" -> AdminSystemFragment()
         "config" -> AdminConfigFragment()
-        "audit" -> com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment()
-        "auditDetail" -> com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment()
-        "password" -> com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment()
+        "audit" -> AdminAuditFragment()
+        "auditDetail" -> AdminAuditDetailFragment()
+        "password" -> AdminPasswordFragment()
         else -> AdminDashboardFragment()
     }
 
