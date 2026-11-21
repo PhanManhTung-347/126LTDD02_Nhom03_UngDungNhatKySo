@@ -29,5 +29,5 @@
   <fragment android:id="@+id/backupPreviewFragment" android:name="com.example.nhom03_nhatkyso.feature.user.settings.BackupPreviewFragment" />
   <fragment android:id="@+id/diaryTrashFragment" android:name="com.example.nhom03_nhatkyso.feature.user.settings.DiaryTrashFragment" />
   <fragment android:id="@+id/aboutFragment" android:name="com.example.nhom03_nhatkyso.feature.user.settings.AboutFragment" />
-  <fragment android:id="@+id/sharingFragment" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/sharingFragment" android:name="com.example.nhom03_nhatkyso.feature.user.sharing.SharingFragment" />
 </navigation>

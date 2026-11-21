@@ -55,5 +55,11 @@ internal data class SharingRoute(
 internal fun UserSession?.canShare() = this != null && role == UserRole.USER && !isLocal && email.isNotBlank()
 
 internal fun Fragment.openSharing(page: SharingPage, ref: SharedRef? = null, groupId: String? = null) {
-    showMessage("Chia sẻ", "Phân hệ chia sẻ sẽ được bổ sung ở nhánh sharing-statistics.")
+    if (page != SharingPage.NOTIFICATIONS && !appContainer().session.canShare()) {
+        showMessage(getString(R.string.share_login_title), getString(R.string.share_login_body))
+        return
+    }
+    val nav = rootNav()
+    if (nav.currentBackStackEntry?.lifecycle?.currentState != Lifecycle.State.RESUMED) return
+    nav.navigate(R.id.sharingFragment, SharingRoute(page, ref, groupId).bundle())
 }
