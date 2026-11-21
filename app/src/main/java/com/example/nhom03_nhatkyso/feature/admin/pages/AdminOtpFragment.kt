@@ -4,7 +4,7 @@ import android.text.InputFilter
 import android.view.Gravity
 import android.widget.ImageView
 import com.example.nhom03_nhatkyso.R
-import com.example.nhom03_nhatkyso.core.auth.SessionNavigator
+import com.example.nhom03_nhatkyso.feature.auth.SessionNavigator
 import com.example.nhom03_nhatkyso.feature.admin.*
 
 class AdminOtpFragment : AdminPageFragment(R.layout.fragment_admin_otp) {

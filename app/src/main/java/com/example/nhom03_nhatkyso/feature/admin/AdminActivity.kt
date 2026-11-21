@@ -28,7 +28,7 @@ class AdminActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (!AdminDemoAccess.allowed(this)) {
-            com.example.nhom03_nhatkyso.core.auth.SessionNavigator.logout(this)
+            com.example.nhom03_nhatkyso.feature.auth.SessionNavigator.logout(this)
             return
         }
         enableEdgeToEdge()
@@ -66,7 +66,7 @@ class AdminActivity : AppCompatActivity() {
     private fun back() {
         if (!vm.back()) {
             if (vm.route.value == "otp") {
-                com.example.nhom03_nhatkyso.core.auth.SessionNavigator.logout(this)
+                com.example.nhom03_nhatkyso.feature.auth.SessionNavigator.logout(this)
             } else if (vm.route.value != "dashboard") vm.go("dashboard", true)
             else moveTaskToBack(true)
         }
@@ -84,7 +84,7 @@ class AdminActivity : AppCompatActivity() {
 
     private fun showRoute(route: String) {
         if (route == "login" || route == "recover") {
-            com.example.nhom03_nhatkyso.core.auth.SessionNavigator.logout(this)
+            com.example.nhom03_nhatkyso.feature.auth.SessionNavigator.logout(this)
             return
         }
         if (supportFragmentManager.isStateSaved) return
