@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.textfield.TextInputLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.Nks.Field"
+    android:layout_width="match_parent" android:layout_height="wrap_content">
+    <com.google.android.material.textfield.TextInputEditText
+        android:id="@+id/shareInput"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="@dimen/nks_field_height" android:padding="@dimen/nks_gap"
+        android:gravity="top|start" android:saveEnabled="false"
+        android:textAppearance="@style/TextAppearance.Nks.Body"
+        android:textColorHint="@color/nks_secondary" />
+</com.google.android.material.textfield.TextInputLayout>

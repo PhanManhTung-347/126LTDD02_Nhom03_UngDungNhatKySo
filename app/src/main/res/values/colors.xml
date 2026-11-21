@@ -1,5 +1,73 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+  <color name="nks_navy">#20365D</color>
+  <color name="nks_background">#F4F7FB</color>
+  <color name="nks_white">#FFFFFF</color>
+  <color name="nks_ink">#1B2C48</color>
+  <color name="nks_secondary">#5C6D86</color>
+  <color name="nks_muted">#677790</color>
+  <color name="nks_soft">#E8F4F4</color>
+  <color name="nks_line">#DBE6EF</color>
+  <color name="nks_accent">#187D79</color>
+  <color name="nks_green">#198B73</color>
+  <color name="nks_red">#C85059</color>
+  <color name="nks_disabled">#DBE6EF</color>
+  <color name="share_friends_surface">#F2ECFA</color>
+  <color name="share_partner_surface">#FCECEF</color>
+  <color name="share_partner_badge">#8460AC</color>
+
+  <color name="nks_cat_teal">#147D77</color>
+  <color name="nks_cat_teal_soft">#E5F5F1</color>
+  <color name="nks_cat_blue">#345FA4</color>
+  <color name="nks_cat_blue_soft">#EAF1FD</color>
+  <color name="nks_cat_violet">#7455A5</color>
+  <color name="nks_cat_violet_soft">#F0EBFA</color>
+  <color name="nks_cat_rose">#AA4766</color>
+  <color name="nks_cat_rose_soft">#FBEAF0</color>
+  <color name="nks_cat_amber">#936018</color>
+  <color name="nks_cat_amber_soft">#FFF3DD</color>
+  <color name="nks_cat_slate">#526780</color>
+  <color name="nks_cat_slate_soft">#EDF1F6</color>
+
+  <color name="nks_mood_happy">#B45342</color>
+  <color name="nks_mood_happy_soft">#FFF0E9</color>
+  <color name="nks_mood_calm">#16766F</color>
+  <color name="nks_mood_calm_soft">#E7F5F1</color>
+  <color name="nks_mood_excited">#986017</color>
+  <color name="nks_mood_excited_soft">#FFF3D8</color>
+  <color name="nks_mood_tired">#5766A2</color>
+  <color name="nks_mood_tired_soft">#EDF0FC</color>
+  <color name="nks_mood_sad">#7555A0</color>
+  <color name="nks_mood_sad_soft">#F2ECFA</color>
+  <color name="nks_mood_anxious">#805C69</color>
+  <color name="nks_mood_anxious_soft">#F8EEF2</color>
+
+  <color name="nks_stats_background">#F5F7FC</color>
+  <color name="nks_stats_border">#E5EBF4</color>
+  <color name="nks_stats_indigo">#354A8C</color>
+  <color name="nks_stats_coral">#D6655B</color>
+  <color name="nks_stats_purple">#8460AC</color>
+  <color name="nks_stats_track">#EAF0F5</color>
+  <color name="nks_stats_hero_secondary">#D8F1EB</color>
+  <color name="nks_stats_toggle_idle">#E8EEF8</color>
+  <color name="nks_stats_insight">#EDF5F5</color>
+
+  <color name="nks_ai_navy">#182E50</color>
+  <color name="nks_ai_soft">#EAF0FB</color>
+
+  <color name="nks_search_background">#F4F8F8</color>
+  <color name="nks_search_teal">#167A72</color>
+  <color name="nks_search_border">#E4EEEE</color>
+  <color name="nks_search_chip_idle">#E8F1F0</color>
+
+  <color name="nks_pf_background">#F4F7FC</color>
+  <color name="nks_pf_ink">#203451</color>
+  <color name="nks_pf_secondary">#60718A</color>
+  <color name="nks_pf_line">#DFE7F1</color>
+  <color name="nks_pf_red">#C34D5C</color>
+  <color name="nks_pf_red_soft">#FFF0F2</color>
+  <color name="nks_pf_amber">#98601A</color>
+  <color name="nks_pf_amber_soft">#FFF4DD</color>
+
+  <color name="nks_settings_danger">#B43D4D</color>
 </resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    app:cardCornerRadius="20dp" app:cardElevation="0dp"
+    app:strokeColor="@color/nks_line" app:strokeWidth="0dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:padding="@dimen/nks_gap">
+        <androidx.appcompat.widget.AppCompatImageView android:id="@+id/cardIcon"
+            android:layout_width="38dp" android:layout_height="38dp" android:layout_marginEnd="12dp"
+            android:background="@drawable/bg_polish_soft" android:padding="8dp"
+            android:importantForAccessibility="no" android:visibility="gone" app:tint="@color/nks_accent" />
+        <com.google.android.material.textview.MaterialTextView android:id="@+id/badge"
+            android:layout_width="36dp" android:layout_height="36dp" android:layout_marginEnd="12dp"
+            android:gravity="center" android:visibility="gone"
+            android:textAppearance="@style/TextAppearance.Nks.Polish.Caption" android:textColor="@color/nks_white" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical">
+            <com.google.android.material.textview.MaterialTextView android:id="@+id/title"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.Nks.Polish.Section" android:textSize="14sp" />
+            <com.google.android.material.textview.MaterialTextView android:id="@+id/subtitle"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:textAppearance="@style/TextAppearance.Nks.Polish.Caption"
+                android:textColor="@color/nks_secondary" />
+        </LinearLayout>
+        <ImageView android:id="@+id/chevron" android:layout_width="20dp" android:layout_height="20dp"
+            android:layout_marginStart="12dp" android:src="@drawable/ic_nks_next"
+            app:tint="@color/nks_secondary"
+            android:importantForAccessibility="no" android:visibility="gone" />
+        <com.google.android.material.textview.MaterialTextView android:id="@+id/selectedMark"
+            android:layout_width="20dp" android:layout_height="wrap_content" android:layout_marginStart="12dp"
+            android:gravity="center" android:importantForAccessibility="no" android:visibility="gone"
+            android:textAppearance="@style/TextAppearance.Nks.Heading" android:textColor="@color/nks_accent" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

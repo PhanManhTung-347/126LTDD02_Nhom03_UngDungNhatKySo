@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/nks_background">
+    <include android:id="@+id/toolbar" layout="@layout/view_common_toolbar"/>
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="20dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="24dp" android:background="@drawable/bg_nks_card_line">
+                <ImageView android:layout_width="72dp" android:layout_height="72dp"
+                    android:src="@mipmap/ic_launcher" android:contentDescription="Biểu tượng Nhật ký số"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp" android:text="Một ngày của bạn.&#10;Một nơi để nhớ."
+                    android:fontFamily="@font/inter_semibold" android:textSize="24sp"
+                    android:textColor="@color/nks_navy"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp" android:text="Nhật ký số giúp bạn lưu trữ và quản lý hoạt động, cảm xúc cùng những khoảnh khắc cá nhân."
+                    android:textAppearance="@style/TextAppearance.Nks.Body"/>
+                <TextView android:id="@+id/tvVersion" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="20dp"
+                    android:text="Phiên bản 1.0" android:textAppearance="@style/TextAppearance.Nks.Caption"/>
+            </LinearLayout>
+            <Space android:layout_width="1dp" android:layout_height="16dp"/>
+            <include android:id="@+id/itemLocal" layout="@layout/view_common_list_item"/>
+            <Space android:layout_width="1dp" android:layout_height="16dp"/>
+            <include android:id="@+id/itemPermissions" layout="@layout/view_common_list_item"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

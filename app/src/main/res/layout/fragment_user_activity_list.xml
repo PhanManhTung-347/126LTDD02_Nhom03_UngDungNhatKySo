@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/nks_background" android:orientation="vertical">
+    <include android:id="@+id/toolbar" layout="@layout/view_common_toolbar" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingStart="@dimen/nks_screen_padding"
+        android:paddingEnd="@dimen/nks_screen_padding" android:paddingTop="@dimen/nks_gap">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="@dimen/nks_gap"
+            android:background="@drawable/bg_nks_hero">
+            <com.google.android.material.textview.MaterialTextView android:id="@+id/tvCount"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.Nks.Title" android:textColor="@color/nks_white" />
+            <com.google.android.material.textview.MaterialTextView android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                android:text="@string/activity_list_subtitle" android:textAppearance="@style/TextAppearance.Nks.Body"
+                android:textColor="@color/nks_white" />
+        </LinearLayout>
+        <HorizontalScrollView android:id="@+id/filterScroll"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:scrollbars="none">
+            <com.google.android.material.chip.ChipGroup android:id="@+id/activityFilters"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                app:singleLine="true" app:singleSelection="true" app:selectionRequired="true" />
+        </HorizontalScrollView>
+        <com.google.android.material.textview.MaterialTextView android:id="@+id/tvEmpty"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:background="@drawable/bg_nks_card_line"
+            android:padding="16dp" android:text="@string/activity_filter_empty"
+            android:textAppearance="@style/TextAppearance.Nks.Body" />
+    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/activityList"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:padding="@dimen/nks_screen_padding" android:clipToPadding="false" />
+</LinearLayout>

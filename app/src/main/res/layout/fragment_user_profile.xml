@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/nks_background">
+    <include android:id="@+id/toolbar" layout="@layout/view_common_toolbar" />
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:clipToPadding="false">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="20dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:gravity="center_horizontal"
+                android:padding="22dp" android:background="@drawable/bg_nks_home_hero">
+                <include android:id="@+id/avatar" layout="@layout/view_profile_avatar"
+                    android:layout_width="72dp" android:layout_height="72dp" />
+                <TextView android:id="@+id/tvName" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                    android:gravity="center" android:textAppearance="@style/TextAppearance.Nks.Title"
+                    android:textColor="@color/nks_white" />
+                <TextView android:id="@+id/tvBio" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                    android:gravity="center" android:textAppearance="@style/TextAppearance.Nks.Body"
+                    android:textColor="@color/nks_white" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnEditProfile"
+                    style="@style/Widget.Nks.Button.Primary" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                    android:text="Chỉnh sửa hồ sơ" android:textColor="@color/nks_navy"
+                    app:backgroundTint="@color/nks_white" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginTop="16dp">
+                <include android:id="@+id/statDays" layout="@layout/view_common_stat_card"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+                <Space android:layout_width="12dp" android:layout_height="1dp" />
+                <include android:id="@+id/statActivity" layout="@layout/view_common_stat_card"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+                <Space android:layout_width="12dp" android:layout_height="1dp" />
+                <include android:id="@+id/statMoment" layout="@layout/view_common_stat_card"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+            </LinearLayout>
+            <Space android:layout_width="1dp" android:layout_height="16dp" />
+            <include android:id="@+id/itemShareGroups" layout="@layout/view_common_list_item" />
+            <Space android:layout_width="1dp" android:layout_height="@dimen/nks_gap_small" />
+            <include android:id="@+id/itemSettings" layout="@layout/view_common_list_item" />
+            <Space android:layout_width="1dp" android:layout_height="16dp" />
+            <include android:id="@+id/itemData" layout="@layout/view_common_list_item" />
+            <Space android:layout_width="1dp" android:layout_height="16dp" />
+            <include android:id="@+id/itemStats" layout="@layout/view_common_list_item" />
+            <Space android:layout_width="1dp" android:layout_height="16dp" />
+            <include android:id="@+id/itemAccount" layout="@layout/view_common_list_item" />
+            <Space android:layout_width="1dp" android:layout_height="12dp" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

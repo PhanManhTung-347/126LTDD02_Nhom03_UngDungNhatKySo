@@ -1,0 +1,5 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/nks_radius_share_card" />
+    <gradient android:angle="0" android:startColor="@color/nks_white" android:endColor="@color/nks_soft" />
+    <stroke android:width="1dp" android:color="@color/nks_line" />
+</shape>

@@ -1,9 +1,32 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Nhom03_nhatkyso" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
-    </style>
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <style name="Base.Theme.Nhom03_nhatkyso" parent="Theme.Material3.Light.NoActionBar">
+    <item name="colorPrimary">@color/nks_navy</item>
+    <item name="colorOnPrimary">@color/nks_white</item>
+    <item name="colorSecondary">@color/nks_accent</item>
+    <item name="colorSurface">@color/nks_white</item>
+    <item name="colorOnSurface">@color/nks_ink</item>
+    <item name="colorError">@color/nks_red</item>
+    <item name="android:colorBackground">@color/nks_background</item>
+    <item name="android:windowBackground">@color/nks_background</item>
+    <item name="fontFamily">@font/inter_regular</item>
+    <item name="android:fontFamily">@font/inter_regular</item>
+    <item name="android:windowLightStatusBar">true</item>
+    <item name="android:statusBarColor">@color/nks_background</item>
+    <item name="android:navigationBarColor">@color/nks_white</item>
+    <item name="materialButtonStyle">@style/Widget.Nks.Button.Primary</item>
+  </style>
+  <style name="Theme.Nhom03_nhatkyso" parent="Base.Theme.Nhom03_nhatkyso"/>
 
-    <style name="Theme.Nhom03_nhatkyso" parent="Base.Theme.Nhom03_nhatkyso" />
+  <style name="Theme.Nks.Admin" parent="Theme.MaterialComponents.Light.NoActionBar">
+    <item name="colorPrimary">#182E50</item>
+    <item name="colorPrimaryVariant">#172B46</item>
+    <item name="colorSecondary">#28705B</item>
+    <item name="colorOnPrimary">#FFFFFF</item>
+    <item name="android:fontFamily">@font/be_vietnam_pro_regular</item>
+    <item name="fontFamily">@font/be_vietnam_pro_regular</item>
+    <item name="android:windowBackground">#FFFFFF</item>
+    <item name="android:windowLightStatusBar">true</item>
+  </style>
 </resources>
+

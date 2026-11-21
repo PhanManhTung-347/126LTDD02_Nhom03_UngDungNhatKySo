@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:background="@drawable/bg_nks_pf_dialog" android:clipToOutline="true" android:overScrollMode="never">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+        <FrameLayout android:id="@+id/iconContainer" android:layout_width="64dp" android:layout_height="64dp">
+            <ImageView android:id="@+id/imgIcon" android:layout_width="32dp" android:layout_height="32dp"
+                android:layout_gravity="center" android:importantForAccessibility="no" />
+        </FrameLayout>
+        <com.google.android.material.textview.MaterialTextView android:id="@+id/tvEyebrow"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"
+            android:textAppearance="@style/TextAppearance.Nks.Pf.Caption" android:letterSpacing="0.08" />
+        <com.google.android.material.textview.MaterialTextView android:id="@+id/tvTitle"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+            android:textAppearance="@style/TextAppearance.Nks.Pf.Heading" android:accessibilityHeading="true" />
+        <com.google.android.material.textview.MaterialTextView android:id="@+id/tvBody"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp"
+            android:textAppearance="@style/TextAppearance.Nks.Pf.Body" android:textColor="@color/nks_pf_secondary" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnConfirm"
+            style="@style/Widget.Nks.Pf.Button" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="24dp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnCancel"
+            style="@style/Widget.Nks.Pf.Button.Soft" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" app:backgroundTint="@color/nks_pf_background" android:textColor="@color/nks_pf_secondary" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

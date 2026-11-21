@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/nks_pf_background">
+    <include android:id="@+id/toolbar" layout="@layout/view_common_toolbar" />
+    <androidx.core.widget.NestedScrollView android:id="@+id/scrollContent" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:clipToPadding="false">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="20dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="24dp"
+                android:orientation="vertical" android:background="@drawable/bg_nks_pf_hero">
+                <com.google.android.material.textview.MaterialTextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="CÂU CHUYỆN CỦA BẠN" android:letterSpacing="0.08" android:textColor="#D6F2EF"
+                    android:textAppearance="@style/TextAppearance.Nks.Pf.Caption" />
+                <com.google.android.material.textview.MaterialTextView android:id="@+id/tvDiaryDays"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                    android:text="…" android:textAppearance="@style/TextAppearance.Nks.Pf.Metric" android:textSize="38sp" app:lineHeight="48sp" android:textColor="@color/nks_white" />
+                <com.google.android.material.textview.MaterialTextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" android:text="ngày có nhật ký đã lưu"
+                    android:textAppearance="@style/TextAppearance.Nks.Pf.Body" android:textColor="@color/nks_white" />
+                <com.google.android.material.textview.MaterialTextView android:id="@+id/tvSince"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"
+                    android:textAppearance="@style/TextAppearance.Nks.Pf.Caption" android:textColor="#D6F2EF" />
+            </LinearLayout>
+            <com.google.android.material.textview.MaterialTextView android:id="@+id/tvLoading"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                android:text="Đang tổng hợp dữ liệu của bạn…" android:textAppearance="@style/TextAppearance.Nks.Pf.Caption" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="12dp">
+                <include android:id="@+id/statMoments" layout="@layout/view_profile_overview_metric" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+                <Space android:layout_width="12dp" android:layout_height="1dp" />
+                <include android:id="@+id/statActivities" layout="@layout/view_profile_overview_metric" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="12dp">
+                <include android:id="@+id/statDuration" layout="@layout/view_profile_overview_metric" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+                <Space android:layout_width="12dp" android:layout_height="1dp" />
+                <include android:id="@+id/statPhotos" layout="@layout/view_profile_overview_metric" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+                android:layout_marginTop="20dp" android:padding="18dp" android:background="@drawable/bg_nks_pf_card">
+                <com.google.android.material.textview.MaterialTextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Mỗi ngày, một dấu ấn" android:textAppearance="@style/TextAppearance.Nks.Pf.Heading" android:accessibilityHeading="true" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="14dp">
+                    <include android:id="@+id/statCurrentStreak" layout="@layout/view_profile_overview_metric" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+                    <Space android:layout_width="12dp" android:layout_height="1dp" />
+                    <include android:id="@+id/statLongestStreak" layout="@layout/view_profile_overview_metric" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+                </LinearLayout>
+                <com.google.android.material.textview.MaterialTextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" android:text="Chuỗi hiện tại được giữ nếu bạn đã ghi hôm nay hoặc hôm qua. Chỉ tính ngày có nhật ký, không tính bản nháp."
+                    android:textAppearance="@style/TextAppearance.Nks.Pf.Caption" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+                android:layout_marginTop="20dp" android:padding="18dp" android:background="@drawable/bg_nks_pf_card">
+                <com.google.android.material.textview.MaterialTextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Sắc màu cảm xúc" android:textAppearance="@style/TextAppearance.Nks.Pf.Heading" android:accessibilityHeading="true" />
+                <com.google.android.material.textview.MaterialTextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:text="Nhìn lại cảm xúc theo từng nguồn ghi chép."
+                    android:textAppearance="@style/TextAppearance.Nks.Pf.Caption" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="14dp">
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btnDiaryMoods" style="@style/Widget.Nks.Pf.Button.Soft"
+                        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Nhật ký" />
+                    <Space android:layout_width="8dp" android:layout_height="1dp" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/btnMomentMoods" style="@style/Widget.Nks.Pf.Button.Soft"
+                        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Khoảnh khắc" />
+                </LinearLayout>
+                <com.google.android.material.textview.MaterialTextView android:id="@+id/tvMoodSummary"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp"
+                    android:textAppearance="@style/TextAppearance.Nks.Pf.Label" />
+                <LinearLayout android:id="@+id/moodContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+                <com.google.android.material.textview.MaterialTextView android:id="@+id/tvMoodNote"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                    android:textAppearance="@style/TextAppearance.Nks.Pf.Caption" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+                android:layout_marginTop="20dp" android:padding="18dp" android:background="@drawable/bg_nks_pf_card">
+                <com.google.android.material.textview.MaterialTextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Những điều đã lưu giữ" android:textAppearance="@style/TextAppearance.Nks.Pf.Heading" android:accessibilityHeading="true" />
+                <com.google.android.material.textview.MaterialTextView android:id="@+id/tvMomentDetails"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp"
+                    android:textAppearance="@style/TextAppearance.Nks.Pf.Body" />
+                <com.google.android.material.textview.MaterialTextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Nhóm hoạt động nổi bật" android:layout_marginTop="18dp" android:textAppearance="@style/TextAppearance.Nks.Pf.Label" />
+                <LinearLayout android:id="@+id/categoryContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+                <com.google.android.material.textview.MaterialTextView android:id="@+id/tvCategoryNote"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                    android:textAppearance="@style/TextAppearance.Nks.Pf.Caption" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnActivities" style="@style/Widget.Nks.Pf.Button.Soft"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Xem các hoạt động" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnMoments" style="@style/Widget.Nks.Pf.Button.Soft"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Mở khoảnh khắc"
+                    android:textColor="@color/nks_cat_violet" app:backgroundTint="@color/nks_cat_violet_soft" />
+            </LinearLayout>
+            <com.google.android.material.textview.MaterialTextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:layout_marginBottom="12dp"
+                android:text="Tổng quan toàn bộ dữ liệu đang lưu của tài khoản này. Nhấn biểu tượng thông tin ở đầu trang để xem cách tính."
+                android:textAppearance="@style/TextAppearance.Nks.Pf.Caption" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

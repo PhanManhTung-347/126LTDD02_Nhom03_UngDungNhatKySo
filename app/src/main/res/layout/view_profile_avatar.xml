@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="72dp" android:layout_height="72dp"
+    android:background="@drawable/bg_profile_avatar">
+    <TextView android:id="@+id/tvInitials" android:layout_width="match_parent"
+        android:layout_height="match_parent" android:gravity="center"
+        android:text="B" android:fontFamily="@font/inter_semibold"
+        android:textSize="24sp" android:textColor="@color/nks_navy"
+        android:includeFontPadding="false" />
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/imgAvatar" android:layout_width="match_parent"
+        android:layout_height="match_parent" android:scaleType="centerCrop"
+        android:visibility="gone" android:contentDescription="Ảnh đại diện"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Nks.Pill" />
+</FrameLayout>

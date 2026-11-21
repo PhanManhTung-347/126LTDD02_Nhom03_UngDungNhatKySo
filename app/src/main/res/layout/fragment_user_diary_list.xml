@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/nks_background">
+  <include android:id="@+id/toolbar" layout="@layout/view_common_toolbar"/>
+  <androidx.core.widget.NestedScrollView android:id="@+id/scrollContent" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="false" android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnDiaryTab" style="@style/Widget.Nks.Button.Choice" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/diary" android:layout_weight="1"/>
+        <Space android:layout_width="12dp" android:layout_height="1dp"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnMomentTab" style="@style/Widget.Nks.Button.Choice" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/moments" android:layout_weight="1"/>
+      </LinearLayout>
+      <Space android:layout_width="1dp" android:layout_height="16dp"/>
+      <com.google.android.material.button.MaterialButton android:id="@+id/btnReceivedShares"
+          style="@style/Widget.Nks.Button.Ghost"
+          android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:layout_marginBottom="@dimen/nks_gap" android:text="@string/share_received"/>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:background="@drawable/bg_nks_card">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+          <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/btnPreviousMonth" android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp" android:background="?attr/selectableItemBackgroundBorderless" app:srcCompat="@drawable/ic_nks_back" android:contentDescription="@string/previous_month"/>
+          <com.google.android.material.textview.MaterialTextView android:id="@+id/tvMonth" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/demo_date" android:textAppearance="@style/TextAppearance.Nks.Label" android:layout_weight="1" android:gravity="center" android:minHeight="20dp"/>
+          <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/btnNextMonth" android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp" android:background="?attr/selectableItemBackgroundBorderless" app:srcCompat="@drawable/ic_nks_next24" android:contentDescription="@string/next_month"/>
+        </LinearLayout>
+        <GridLayout android:id="@+id/calendarGrid" android:layout_width="match_parent" android:layout_height="wrap_content" android:columnCount="7"/>
+      </LinearLayout>
+      <Space android:layout_width="1dp" android:layout_height="16dp"/>
+      <com.google.android.material.textview.MaterialTextView android:id="@+id/tvSelectedDate" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/demo_date" android:textAppearance="@style/TextAppearance.Nks.Heading" android:minHeight="26dp"/>
+      <Space android:layout_width="1dp" android:layout_height="16dp"/>
+      <LinearLayout android:id="@+id/entryContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+      <Space android:layout_width="1dp" android:layout_height="16dp"/>
+      <com.google.android.material.button.MaterialButton android:id="@+id/btnTimeline" style="@style/Widget.Nks.Button.Secondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/timeline"/>
+    </LinearLayout>
+  </androidx.core.widget.NestedScrollView>
+</LinearLayout>

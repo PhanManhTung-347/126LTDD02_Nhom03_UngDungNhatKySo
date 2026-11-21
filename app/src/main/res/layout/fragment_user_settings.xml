@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/nks_background">
+    <include android:id="@+id/toolbar" layout="@layout/view_common_toolbar"/>
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:clipToPadding="false">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="20dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Nhật ký" android:textAppearance="@style/TextAppearance.Nks.Heading"/>
+            <Space android:layout_width="1dp" android:layout_height="16dp"/>
+            <include android:id="@+id/itemReminder" layout="@layout/view_common_list_item"/>
+            <Space android:layout_width="1dp" android:layout_height="16dp"/>
+            <include android:id="@+id/itemCategories" layout="@layout/view_common_list_item"/>
+            <Space android:layout_width="1dp" android:layout_height="20dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Bảo mật &amp; quyền riêng tư" android:textAppearance="@style/TextAppearance.Nks.Heading"/>
+            <Space android:layout_width="1dp" android:layout_height="16dp"/>
+            <include android:id="@+id/itemSecurity" layout="@layout/view_common_list_item"/>
+            <Space android:layout_width="1dp" android:layout_height="20dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Vị trí &amp; quyền" android:textAppearance="@style/TextAppearance.Nks.Heading"/>
+            <Space android:layout_width="1dp" android:layout_height="16dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical" android:padding="16dp"
+                android:background="@drawable/bg_nks_card_line">
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+                    android:layout_height="wrap_content" android:orientation="vertical">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="Ghi GPS khi hoạt động" android:textAppearance="@style/TextAppearance.Nks.Label"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp" android:text="Bạn có thể tắt cho từng hoạt động."
+                        android:textAppearance="@style/TextAppearance.Nks.Caption"/>
+                </LinearLayout>
+                <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchGps"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp" android:contentDescription="Ghi GPS khi hoạt động"
+                    app:thumbTint="@color/nks_s12_switch_thumb" app:trackTint="@color/nks_s12_switch_track"/>
+            </LinearLayout>
+            <Space android:layout_width="1dp" android:layout_height="16dp"/>
+            <include android:id="@+id/itemPermissions" layout="@layout/view_common_list_item"/>
+            <Space android:layout_width="1dp" android:layout_height="20dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Giao diện" android:textAppearance="@style/TextAppearance.Nks.Heading"/>
+            <Space android:layout_width="1dp" android:layout_height="16dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp" android:background="@drawable/bg_nks_card_line">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Sáng · Tiếng Việt" android:textAppearance="@style/TextAppearance.Nks.Label"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" android:text="Cỡ chữ rõ ràng, tương phản dễ đọc."
+                    android:textAppearance="@style/TextAppearance.Nks.Caption"/>
+            </LinearLayout>
+            <Space android:layout_width="1dp" android:layout_height="16dp"/>
+            <include android:id="@+id/itemData" layout="@layout/view_common_list_item"/>
+            <Space android:layout_width="1dp" android:layout_height="16dp"/>
+            <include android:id="@+id/itemAbout" layout="@layout/view_common_list_item"/>
+            <Space android:layout_width="1dp" android:layout_height="20dp"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>
