@@ -16,7 +16,7 @@ object AdminDemoAccess {
     fun openAdmin(fragment: Fragment) {
         val c = (fragment.requireContext().applicationContext as NhatKySoApplication).container
         if (c.session?.role == UserRole.ADMIN)
-            android.widget.Toast.makeText(fragment.requireContext(), "Màn Admin sẽ được nối ở nhánh quản trị.", android.widget.Toast.LENGTH_SHORT).show()
+            fragment.startActivity(Intent(fragment.requireContext(), AdminActivity::class.java))
     }
     @Suppress("UNUSED_PARAMETER")
     fun attach(fragment: Fragment, root: LinearLayout) = Unit

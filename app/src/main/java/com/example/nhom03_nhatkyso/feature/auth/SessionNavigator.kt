@@ -25,7 +25,7 @@ object SessionNavigator {
         val container = (activity.application as NhatKySoApplication).container
         check(container.demoAdminAuth.hasPendingChallenge())
         container.session = null
-        android.widget.Toast.makeText(activity, "Màn Admin sẽ được nối ở nhánh quản trị.", android.widget.Toast.LENGTH_LONG).show()
+        restart(activity, AdminActivity::class.java)
     }
     fun logout(activity: Activity) {
         val container = (activity.application as NhatKySoApplication).container
