@@ -3,6 +3,6 @@
   <fragment android:id="@+id/userHomeFragment" android:name="com.example.nhom03_nhatkyso.feature.user.home.HomeFragment" />
   <fragment android:id="@+id/userDiaryListFragment" android:name="com.example.nhom03_nhatkyso.feature.user.diary.DiaryListFragment" />
   <fragment android:id="@+id/userMap" android:name="com.example.nhom03_nhatkyso.feature.user.journey.JourneyFragment" />
-  <fragment android:id="@+id/userStatistics" android:name="com.example.nhom03_nhatkyso.core.ui.PendingFeatureFragment" />
+  <fragment android:id="@+id/userStatistics" android:name="com.example.nhom03_nhatkyso.feature.user.statistics.StatisticsFragment" />
   <fragment android:id="@+id/userProfile" android:name="com.example.nhom03_nhatkyso.feature.user.profile.ProfileFragment" />
 </navigation>
