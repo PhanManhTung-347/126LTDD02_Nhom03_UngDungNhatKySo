@@ -49,3 +49,10 @@ Ngoài ra, ứng dụng hỗ trợ **quản lý nhật ký theo ngày, thư vi�
 - 🎨 **Thiết kế giao diện:** Figma
 - 📍 **Bản đồ & vị trí:** GPS / Google Maps
 - 📱 **Nền tảng:** Android
+
+## Cấu trúc dự án
+- frontend/ chứa project Android. Mở thư mục này trong Android Studio.
+- backend/ chứa API ASP.NET Core và script SQL Server.
+
+Build Android tại gốc repo bằng `.\frontend\gradlew.bat -p frontend :app:assembleDebug`.
+Sau khi thêm API, build server bằng `dotnet build backend/NhatKySo.Backend.slnx`.
