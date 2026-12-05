@@ -33,3 +33,8 @@ google-services.json
 secrets.properties
 .kotlin/
 nks-ui-backup-*/
+
+.vs/
+[Bb]in/
+[Oo]bj/
+*.csproj.user
