@@ -1,12 +1,11 @@
-package com.example.nhom03_nhatkyso.feature.auth
+package com.example.nhom03_nhatkyso.data.mock
 
 import com.example.nhom03_nhatkyso.core.validation.NksValidation
+import com.example.nhom03_nhatkyso.domain.model.LoginDestination
+import com.example.nhom03_nhatkyso.domain.repository.RoleLoginRepository
 import com.example.nhom03_nhatkyso.domain.repository.AuthRepository
 import com.example.nhom03_nhatkyso.feature.admin.DemoAdminAuth
 
-interface RoleLoginRepository {
-    suspend fun login(email: String, password: String): LoginDestination
-}
 class DemoRoleLoginRepository(
     private val users: AuthRepository,
     private val admin: DemoAdminAuth,
