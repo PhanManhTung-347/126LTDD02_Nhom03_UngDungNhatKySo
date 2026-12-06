@@ -1,4 +1,4 @@
-package com.example.nhom03_nhatkyso.feature.auth
+package com.example.nhom03_nhatkyso.feature.auth.viewmodel
 
 import com.example.nhom03_nhatkyso.core.validation.NksValidation
 
