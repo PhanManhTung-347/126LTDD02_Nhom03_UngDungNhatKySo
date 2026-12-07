@@ -31,7 +31,7 @@
             android:fontFamily="@font/inter_medium"
             android:background="@drawable/admin_bg_message" android:padding="14dp"
             android:accessibilityLiveRegion="polite" />
-        <FrameLayout android:id="@+id/a16Host"
+        <androidx.fragment.app.FragmentContainerView android:id="@+id/a16Host"
             android:layout_width="match_parent" android:layout_height="0dp"
             android:layout_weight="1" android:background="@color/polish_background" />
         <LinearLayout android:id="@+id/a16Nav" android:layout_width="match_parent"
@@ -48,7 +48,7 @@
             <ProgressBar android:layout_width="48dp" android:layout_height="48dp"
                 android:indeterminateTint="@color/polish_ink" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="16dp" android:text="Đang xử lý dữ liệu demo…"
+                android:layout_marginTop="16dp" android:text="Đang xử lý…"
                 android:textSize="15sp" android:textColor="@color/polish_ink"
                 android:fontFamily="@font/inter_medium" />
         </LinearLayout>

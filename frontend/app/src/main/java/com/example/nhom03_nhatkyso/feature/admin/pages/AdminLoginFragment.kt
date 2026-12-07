@@ -9,9 +9,6 @@ class AdminLoginFragment : AdminPageFragment(R.layout.fragment_admin_login) {
     override val needsData = false
     override fun render(snapshot: AdminSnapshot?) {
         content.removeAllViews()
-        ui.badge(content, "NHẬT KÝ SỐ · ADMIN")
-        ui.add(content, ui.text("Chào mừng trở lại.", 34f, AdminColors.navy, true), 16)
-        ui.add(content, ui.text("Một không gian gọn gàng để quản lý tài khoản, sao lưu và vận hành.", 15f, AdminColors.secondary), 12)
         val card = ui.card(content)
         val email = ui.field(card, "Email quản trị", DemoAdminAuth.EMAIL)
         val password = ui.field(card, "Mật khẩu", password = true)

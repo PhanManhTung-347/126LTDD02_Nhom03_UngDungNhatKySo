@@ -84,6 +84,8 @@ class AdminActivity : AppCompatActivity() {
 
     private fun showRoute(route: String) {
         if (route == "login" || route == "recover") {
+            if (currentRoute == route) return
+            currentRoute = route
             com.example.nhom03_nhatkyso.feature.auth.SessionNavigator.logout(this)
             return
         }

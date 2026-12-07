@@ -1,52 +1,174 @@
 package com.example.nhom03_nhatkyso.feature.admin.pages
 
+import android.text.format.Formatter
+import androidx.lifecycle.lifecycleScope
+import com.example.nhom03_nhatkyso.AppContainer
+import com.example.nhom03_nhatkyso.NhatKySoApplication
 import com.example.nhom03_nhatkyso.R
-import com.example.nhom03_nhatkyso.feature.admin.*
+import com.example.nhom03_nhatkyso.data.remote.ApiFailure
+import com.example.nhom03_nhatkyso.feature.admin.AdminColors
+import com.example.nhom03_nhatkyso.feature.admin.AdminSnapshot
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
+import org.json.JSONObject
 
-class AdminBackupDetailFragment : AdminPageFragment(R.layout.fragment_admin_backup_detail) {
+class AdminBackupDetailFragment :
+    AdminPageFragment(R.layout.fragment_admin_backup_detail) {
+
+    override val needsData = false
+
+    private val container: AppContainer
+        get() = (requireActivity().application as NhatKySoApplication).container
+
     override fun render(snapshot: AdminSnapshot?) {
-        val s = snapshot ?: return
-        val id = vm.route.value.orEmpty().substringAfter('/', "")
-        val b = s.backups.firstOrNull { it.id == id } ?: return showMissing()
+        val id = tag.orEmpty().substringAfter('/', "")
+        if (id.isBlank()) {
+            showMissing()
+            return
+        }
+        load(id)
+    }
+
+    private fun load(id: String) {
+        showMessage("Đang tải thông tin sao lưu…")
+        val adminId = container.session?.id
+        if (adminId == null) {
+            showMessage("Hãy đăng nhập lại bằng tài khoản quản trị.")
+            return
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                showBackup(adminId, vm.backup(adminId, id))
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                if (error is ApiFailure && error.status == 404) {
+                    showMissing()
+                } else {
+                    showMessage(error.message ?: "Không tải được chi tiết sao lưu.")
+                    ui.action(content, "Tải lại") { load(id) }
+                }
+            }
+        }
+    }
+
+    private fun showBackup(adminId: String, row: JSONObject) {
+        val id = row.getString("id")
+        val status = row.getString("status")
+        val time = backupTimeLabel(row.getString("createdAt"))
+        val size = Formatter.formatFileSize(requireContext(), row.getLong("byteCount"))
+
+        val statusColor = when (status) {
+            "READY" -> AdminColors.green
+            "FAILED" -> AdminColors.red
+            else -> AdminColors.secondary
+        }
+
         content.removeAllViews()
         val card = ui.card(content)
-        ui.add(card, ui.text(if (b.status == BackupStatus.VALID) "Bản sao lưu hợp lệ" else "Không hoàn tất sao lưu",
-            18f, AdminColors.navy, true), 0)
-        ui.add(card, ui.text("${s.users.firstOrNull { it.id == b.userId }?.name ?: b.userId} · ${b.userId}",
-            13f, AdminColors.secondary))
-        ui.badge(card, if (b.status == BackupStatus.VALID) "Hợp lệ" else "Thất bại",
-            if (b.status == BackupStatus.VALID) AdminColors.green else AdminColors.red)
-        ui.add(card, ui.text("Mã: ${b.id}\nThời điểm: ${AdminDates.format(b.createdAt)}\nDung lượng: ${b.sizeMb} MB\nLần thử: ${b.attempts}/3",
-            13f, AdminColors.secondary))
-        if (b.status == BackupStatus.FAILED) {
-            ui.add(card, ui.text("Nguyên nhân: ${b.error}", 13f, AdminColors.red))
-            val prior = s.backups.filter {
-                it.userId == b.userId && it.status == BackupStatus.VALID
-            }.maxByOrNull { it.createdAt }
-            if (prior != null) {
-                val note = ui.card(content, AdminColors.soft)
-                ui.add(note, ui.text("Bản trước vẫn còn", 14f, AdminColors.navy, true), 0)
-                ui.add(note, ui.text("${AdminDates.format(prior.createdAt)} · ${prior.sizeMb} MB.",
-                    12f, AdminColors.secondary))
-            }
-            ui.action(content, "Yêu cầu thử lại", AdminColors.navy) {
-                host.confirm("retry", b.id, "Thử lại sao lưu?",
-                    "Ghi nhận một lần thử trong bộ dữ liệu demo. Bản hợp lệ cũ vẫn được giữ.",
-                    confirm = "Thử lại")
-            }.isEnabled = b.attempts < 3
-            if (prior != null) ui.action(content, "Xem bản hợp lệ gần nhất", AdminColors.soft) {
-                vm.go("backup/${prior.id}")
-            }.setTextColor(AdminColors.navy)
-        } else {
-            if (AdminRules.canDelete(s, b)) {
-                ui.action(content, "Xóa phiên bản cũ", AdminColors.red) {
-                    host.confirm("delete", b.id, "Xóa bản sao lưu cũ?",
-                        "Bản hợp lệ mới hơn vẫn được giữ.", danger = true, confirm = "Xóa phiên bản")
+        ui.heading(card, row.getString("email"))
+        ui.badge(card, backupStatusLabel(status), statusColor)
+        ui.add(
+            card,
+            ui.text(
+                "Thời điểm: $time\nDung lượng: $size\nMã phiên bản: $id",
+                13f,
+                AdminColors.secondary
+            )
+        )
+
+        when (status) {
+            "FAILED" -> {
+                val reason = if (row.isNull("error")) "" else row.optString("error")
+                val message = reason.ifBlank { "Server chưa cung cấp chi tiết." }
+                ui.add(card, ui.text("Nguyên nhân: $message", 13f, AdminColors.red))
+
+                ui.action(content, "Thử lại sao lưu") {
+                    MaterialAlertDialogBuilder(requireContext())
+                        .setTitle("Thử lại sao lưu?")
+                        .setMessage("Server sẽ tạo phiên bản mới từ dữ liệu đã đồng bộ của tài khoản.")
+                        .setNegativeButton("Hủy", null)
+                        .setPositiveButton("Thử lại") { _, _ -> retry(adminId, id) }
+                        .show()
                 }
-            } else ui.badge(content, "Bản hợp lệ mới nhất · được bảo vệ")
+            }
+
+            "READY" -> {
+                if (!row.has("isLatestReady") || row.isNull("isLatestReady")) {
+                    ui.add(card, ui.text("Chưa tải được trạng thái bảo vệ của phiên bản."))
+                } else if (row.getBoolean("isLatestReady")) {
+                    ui.badge(card, "Bản hợp lệ mới nhất · được bảo vệ")
+                } else {
+                    ui.action(content, "Xóa phiên bản cũ", AdminColors.red) {
+                        MaterialAlertDialogBuilder(requireContext())
+                            .setTitle("Xóa phiên bản sao lưu?")
+                            .setMessage("Phiên bản này sẽ bị xóa khỏi lịch sử sao lưu.")
+                            .setNegativeButton("Hủy", null)
+                            .setPositiveButton("Xóa") { _, _ -> deleteBackup(adminId, id) }
+                            .show()
+                    }
+                }
+            }
         }
-        ui.item(content, "Các phiên bản cùng tài khoản", "Xem lịch sử trước khi thao tác") {
-            vm.go("history/${b.userId}")
+    }
+
+    private fun retry(adminId: String, id: String) {
+        showMessage("Đang yêu cầu server tạo bản sao lưu…")
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val newId = vm.retryBackup(adminId, id)
+
+                content.removeAllViews()
+                ui.heading(content, "Đã tạo bản sao lưu mới")
+                ui.action(content, "Xem phiên bản mới") { vm.go("backup/$newId") }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                showMessage(error.message ?: "Chưa nhận được kết quả thử lại sao lưu.")
+
+                val failedId = (error as? ApiFailure)
+                    ?.takeIf { it.status == 409 }
+                    ?.problem()
+                    ?.optString("backupId")
+                    .orEmpty()
+
+                if (failedId.isNotBlank()) {
+                    ui.action(content, "Xem phiên bản vừa thất bại") {
+                        vm.go("backup/$failedId")
+                    }
+                }
+
+                ui.action(content, "Quay lại danh sách") { returnToPreviousPage() }
+            }
         }
+    }
+
+    private fun deleteBackup(adminId: String, id: String) {
+        showMessage("Đang xóa phiên bản sao lưu…")
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                vm.deleteBackup(adminId, id)
+                vm.tell("Đã xóa phiên bản sao lưu.")
+                returnToPreviousPage()
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                vm.tell(error.message ?: "Chưa nhận được kết quả xóa sao lưu.")
+                load(id)
+            }
+        }
+    }
+
+    private fun returnToPreviousPage() {
+        if (!vm.back()) vm.go("backups", true)
+    }
+
+    private fun showMessage(message: String) {
+        content.removeAllViews()
+        ui.add(content, ui.text(message), 0)
     }
 }
