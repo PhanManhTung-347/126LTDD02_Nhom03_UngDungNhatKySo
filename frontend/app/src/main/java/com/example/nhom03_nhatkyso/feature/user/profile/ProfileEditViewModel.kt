@@ -133,7 +133,8 @@ class ProfileEditViewModel(
                 base = repository.save(original.copy(fullName = value.fullName,
                     displayName = value.displayName, bio = value.bio, avatarPath = value.avatarPath))
                 // Chỉ xóa ảnh cũ sau khi JSON mới đã ghi thành công.
-                if (original.avatarPath != value.avatarPath) photos.deleteDraft(original.avatarPath, user.id)
+                // The sync outbox can still need the prior avatar while a request is sending.
+                if (user.isLocal && original.avatarPath != value.avatarPath) photos.deleteDraft(original.avatarPath, user.id)
                 mutableSaved.value = true
             } catch (error: CancellationException) { throw error } catch (error: Exception) { mutableError.value = error.message ?: "Chưa lưu được hồ sơ." } finally { mutableBusy.value = false }
         }

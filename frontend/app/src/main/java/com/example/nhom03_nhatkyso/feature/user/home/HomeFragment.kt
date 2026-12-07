@@ -20,7 +20,7 @@ import com.example.nhom03_nhatkyso.core.ui.rootNav
 import com.example.nhom03_nhatkyso.core.ui.viewModelFactory
 import com.example.nhom03_nhatkyso.core.utils.DateUtils
 import com.example.nhom03_nhatkyso.databinding.FragmentUserHomeBinding
-import com.example.nhom03_nhatkyso.feature.user.diary.DiaryViewModel
+import com.example.nhom03_nhatkyso.feature.user.diary.viewmodel.DiaryViewModel
 import com.example.nhom03_nhatkyso.feature.user.tracking.ActivityViewModel
 
 class HomeFragment : BaseBindingFragment<FragmentUserHomeBinding>(
