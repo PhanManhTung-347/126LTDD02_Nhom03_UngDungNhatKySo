@@ -5,6 +5,7 @@ import android.os.Build
 import android.os.Bundle
 import android.view.View
 import androidx.lifecycle.asLiveData
+import androidx.core.os.bundleOf
 import androidx.navigation.NavOptions
 import com.example.nhom03_nhatkyso.R
 import com.example.nhom03_nhatkyso.core.ui.BaseBindingFragment
@@ -27,19 +28,17 @@ class AccountFragment : BaseBindingFragment<FragmentUserAccountBinding>(
         binding.tvName.text = user.displayName
         binding.tvEmail.text = user.email.takeIf { it.isNotBlank() }
             ?: "Chưa sử dụng email · Chế độ cục bộ"
-        binding.itemDevice.tvTitle.text = "Thiết bị hiện tại"
+        binding.itemDevice.tvTitle.text = if (user.isLocal) "Thiết bị hiện tại" else "Thiết bị đăng nhập"
         binding.itemDevice.tvSubtitle.text = "${Build.MANUFACTURER} ${Build.MODEL} · Android ${Build.VERSION.RELEASE}"
         binding.itemDevice.root.setOnClickListener {
-            showNksDialog("Thiết bị hiện tại",
-                "${Build.MANUFACTURER} ${Build.MODEL}\nAndroid ${Build.VERSION.RELEASE}\n\n" +
-                        "Nhật ký, hoạt động và khoảnh khắc hiện được lưu trong ứng dụng trên thiết bị này. " +
-                        "Thông tin này mô tả máy đang sử dụng, chưa phải danh sách thiết bị đăng nhập trực tuyến.",
-                confirmText = "Đã hiểu")
+            if (user.isLocal) showNksDialog("Thiết bị hiện tại", binding.itemDevice.tvSubtitle.text.toString())
+            else rootNav().navigate(R.id.cloudToolsFragment, bundleOf("account" to true))
         }
         binding.itemPassword.tvTitle.text = "Đổi mật khẩu"
-        binding.itemPassword.tvSubtitle.text = if (user.isLocal) "Thiết bị này không dùng mật khẩu tài khoản" else "Tài khoản thử nghiệm trên thiết bị"
+        binding.itemPassword.tvSubtitle.text = if (user.isLocal) "Chế độ cục bộ không dùng mật khẩu tài khoản" else "Đổi mật khẩu trên máy chủ"
         binding.itemPassword.root.setOnClickListener {
-            showNksDialog("Mật khẩu tài khoản", if (user.isLocal) "Chế độ trên thiết bị không sử dụng mật khẩu tài khoản." else "Bản demo user chưa hỗ trợ đổi mật khẩu. Chức năng này sẽ nối với backend; bạn có thể tạo tài khoản thử khác để demo.")
+            if (user.isLocal) showNksDialog("Mật khẩu tài khoản", "Hãy đăng nhập bằng tài khoản Nhật Ký Số.")
+            else rootNav().navigate(R.id.cloudToolsFragment, bundleOf("account" to true))
         }
         binding.itemDevice.root.setBackgroundResource(R.drawable.bg_nks_card_line)
         binding.itemPassword.root.setBackgroundResource(R.drawable.bg_nks_card_line)

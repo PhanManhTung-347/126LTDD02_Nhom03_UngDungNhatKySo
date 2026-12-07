@@ -37,13 +37,13 @@ class AiPreviewRepository : AiRepository {
 }
 
 object AiUiConfig {
-    private const val USE_LOCAL_PREVIEW = true
-    val previewEnabled: Boolean get() = BuildConfig.DEBUG && USE_LOCAL_PREVIEW
+    internal var firebaseAvailable = false
+    val previewEnabled: Boolean get() = !firebaseAvailable || BuildConfig.NKS_AI_PREVIEW
     val label: String get() = if (previewEnabled)
         "DỮ LIỆU MINH HỌA · KHÔNG GỌI GEMINI"
     else "GEMINI · GỢI Ý CẦN ĐƯỢC BẠN XEM LẠI"
     const val simulateError = false
-    const val MODEL_NAME = "gemini-3.5-flash-lite"
+    val MODEL_NAME: String get() = BuildConfig.NKS_AI_MODEL
     const val TIMEOUT_MILLIS = 25_000L
     const val MIN_REQUEST_INTERVAL_MILLIS = 5_000L
 }

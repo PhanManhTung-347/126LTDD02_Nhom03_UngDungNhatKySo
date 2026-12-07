@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:minHeight="74dp" android:orientation="horizontal" android:gravity="center_vertical"
+    android:padding="16dp" android:clickable="true" android:focusable="true"
+    android:foreground="?attr/selectableItemBackground">
+    <ImageView android:id="@+id/icon" android:layout_width="24dp" android:layout_height="24dp"
+        android:importantForAccessibility="no"/>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp">
+        <com.google.android.material.textview.MaterialTextView android:id="@+id/tvTitle"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Nks.Label" android:textColor="@color/nks_ink"/>
+        <com.google.android.material.textview.MaterialTextView android:id="@+id/tvSubtitle"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+            android:textAppearance="@style/TextAppearance.Nks.Caption" android:textColor="@color/nks_secondary"/>
+    </LinearLayout>
+    <ImageView android:layout_width="20dp" android:layout_height="20dp"
+        android:src="@drawable/ic_nks_next" android:importantForAccessibility="no"/>
+</LinearLayout>
