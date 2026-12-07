@@ -41,6 +41,7 @@
                 </LinearLayout>
             </LinearLayout>
             <Space android:layout_width="1dp" android:layout_height="16dp"/>
+            <include android:id="@+id/itemCloud" layout="@layout/view_common_list_item"/>
             <include android:id="@+id/itemExport" layout="@layout/view_common_list_item"/>
             <Space android:layout_width="1dp" android:layout_height="16dp"/>
             <include android:id="@+id/itemRestore" layout="@layout/view_common_list_item"/>
