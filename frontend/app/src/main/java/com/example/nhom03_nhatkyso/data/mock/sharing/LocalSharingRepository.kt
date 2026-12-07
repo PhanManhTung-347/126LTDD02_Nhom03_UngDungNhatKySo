@@ -4,7 +4,7 @@ import android.content.Context
 import android.util.AtomicFile
 import androidx.room.withTransaction
 import com.example.nhom03_nhatkyso.data.local.room.NhatKySoDatabase
-import com.example.nhom03_nhatkyso.data.local.room.LocalMetadata
+import com.example.nhom03_nhatkyso.data.local.room.entity.LocalMetadata
 import com.example.nhom03_nhatkyso.core.validation.NksValidation
 import com.example.nhom03_nhatkyso.domain.model.*
 import com.example.nhom03_nhatkyso.domain.repository.DiaryRepository
