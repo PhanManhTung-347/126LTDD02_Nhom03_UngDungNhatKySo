@@ -1,6 +1,9 @@
-package com.example.nhom03_nhatkyso.data.local.room
+package com.example.nhom03_nhatkyso.data.repository
 
+import com.example.nhom03_nhatkyso.data.local.room.RoomPersonalStore
+import com.example.nhom03_nhatkyso.data.local.room.entity.*
 import androidx.room.withTransaction
+import com.example.nhom03_nhatkyso.data.repository.sync.PersonalSyncRows
 import com.example.nhom03_nhatkyso.core.validation.NksValidation
 import com.example.nhom03_nhatkyso.data.local.backup.ActivityStore
 import com.example.nhom03_nhatkyso.domain.model.ActivityCategory
@@ -11,7 +14,10 @@ import com.example.nhom03_nhatkyso.domain.repository.ActivityRepository
 import java.util.UUID
 import kotlinx.coroutines.flow.asStateFlow
 
-internal class RoomActivityRepository(private val storage: RoomPersonalStore) :
+internal class RoomActivityRepository(
+    private val storage: RoomPersonalStore,
+    private val canSync: (String) -> Boolean = { false }
+) :
     ActivityRepository, ActivityCategoryRepository {
     override val entries = storage.activities.asStateFlow()
     override val categories = storage.categories.asStateFlow()
@@ -109,8 +115,18 @@ internal class RoomActivityRepository(private val storage: RoomPersonalStore) :
         storage.db.withTransaction {
             if (categoriesChanged.isNotEmpty()) storage.db.categories().upsertAll(categoriesChanged.map(::CategoryEntity))
             if (changed.isNotEmpty()) storage.db.activities().upsertAll(changed.map(::ActivityEntity))
+            val rows = PersonalSyncRows(storage)
+            categoriesChanged.filter { canSync(it.userId) }.forEach { rows.queue(it) }
+            changed.filter { canSync(it.userId) }.forEach { entry ->
+                rows.queue(entry)
+                if (entry.endedAt != null && !entry.isDeleted) {
+                    storage.points.value.filter { it.userId == entry.userId && it.activityId == entry.id }
+                        .forEach { rows.queue(it) }
+                }
+            }
             existing.categories.filterNot { it.id in remaining }.forEach {
                 storage.db.categories().delete(it.id, it.userId)
+                if (canSync(it.userId)) rows.queue(it, deleted = true)
             }
         }
         storage.activities.value = next.activities

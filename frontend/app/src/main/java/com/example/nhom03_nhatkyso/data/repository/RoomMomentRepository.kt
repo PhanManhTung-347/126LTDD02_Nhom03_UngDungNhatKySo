@@ -1,5 +1,9 @@
-package com.example.nhom03_nhatkyso.data.local.room
+package com.example.nhom03_nhatkyso.data.repository
 
+import androidx.room.withTransaction
+import com.example.nhom03_nhatkyso.data.repository.sync.PersonalSyncRows
+import com.example.nhom03_nhatkyso.data.local.room.RoomPersonalStore
+import com.example.nhom03_nhatkyso.data.local.room.entity.*
 import com.example.nhom03_nhatkyso.core.validation.NksValidation
 import com.example.nhom03_nhatkyso.domain.model.MomentEntry
 import com.example.nhom03_nhatkyso.domain.model.SharedKind
@@ -9,6 +13,7 @@ import kotlinx.coroutines.flow.asStateFlow
 
 internal class RoomMomentRepository(
     private val store: RoomPersonalStore,
+    private val canSync: (String) -> Boolean = { false },
     private val hideFromSharing: suspend (SharedRef, String, suspend () -> Unit) -> Unit
 ) : MomentRepository {
     override val entries = store.moments.asStateFlow()
@@ -41,7 +46,10 @@ internal class RoomMomentRepository(
     }
 
     private suspend fun put(moment: MomentEntry) {
-        store.db.moments().upsert(MomentEntity(moment))
+        store.db.withTransaction {
+            store.db.moments().upsert(MomentEntity(moment))
+            if (canSync(moment.userId)) PersonalSyncRows(store).queue(moment)
+        }
         store.moments.value = (store.moments.value.filterNot { it.id == moment.id } + moment)
             .sortedByDescending { it.createdAt }
     }
