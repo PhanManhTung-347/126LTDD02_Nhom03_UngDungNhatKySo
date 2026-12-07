@@ -256,4 +256,5 @@
   <string name="intro_kicker">NƠI LƯU NHỮNG ĐIỀU BẠN MUỐN NHỚ</string>
   <string name="activity_list_detail">Chi tiết</string>
   <string name="moment_favorite_badge">♥ Kỷ niệm</string>
+    <string name="sync_diaries">Đồng bộ dữ liệu</string>
 </resources>

@@ -1,5 +1,9 @@
 package com.example.nhom03_nhatkyso.feature.user.diary
 
+import com.example.nhom03_nhatkyso.feature.user.diary.viewmodel.DiarySyncViewModel
+
+import com.example.nhom03_nhatkyso.feature.user.diary.viewmodel.DiaryViewModel
+
 import com.example.nhom03_nhatkyso.feature.user.sharing.bindNotificationBell
 import com.example.nhom03_nhatkyso.feature.user.sharing.SharingPage
 import com.example.nhom03_nhatkyso.feature.user.sharing.openSharing
@@ -15,15 +19,33 @@ import com.example.nhom03_nhatkyso.R
 import com.example.nhom03_nhatkyso.core.ui.*
 import com.example.nhom03_nhatkyso.core.utils.DateUtils
 import com.example.nhom03_nhatkyso.databinding.FragmentUserDiaryListBinding
-import com.example.nhom03_nhatkyso.databinding.ViewCommonListItemBinding
+import com.example.nhom03_nhatkyso.databinding.ViewDiaryListHeaderBinding
+import com.example.nhom03_nhatkyso.databinding.ViewDiaryListFooterBinding
+import com.example.nhom03_nhatkyso.domain.model.UserRole
+import com.example.nhom03_nhatkyso.feature.user.diary.adapter.DiaryEntryAdapter
+import androidx.recyclerview.widget.ConcatAdapter
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import android.view.ViewGroup
 import com.example.nhom03_nhatkyso.domain.model.DiaryEntry
 import com.google.android.material.textview.MaterialTextView
 import java.util.Calendar
 import androidx.core.view.isVisible
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.example.nhom03_nhatkyso.data.local.room.entity.SyncOutboxEntity
 class DiaryListFragment : BaseBindingFragment<FragmentUserDiaryListBinding>(R.layout.fragment_user_diary_list, FragmentUserDiaryListBinding::bind) {
 
     private val vm: DiaryViewModel by viewModels { viewModelFactory { DiaryViewModel(appContainer().diaryRepository) } }
+    private val syncVm: DiarySyncViewModel by viewModels {
+        viewModelFactory { DiarySyncViewModel(appContainer().diarySyncRepository) }
+    }
+    private var headerBinding: ViewDiaryListHeaderBinding? = null
+    private val header get() = checkNotNull(headerBinding)
+    private var footerBinding: ViewDiaryListFooterBinding? = null
+    private val footer get() = checkNotNull(footerBinding)
+    private var entryAdapter: DiaryEntryAdapter? = null
+
     private var selectedDay = System.currentTimeMillis()
     private val month = Calendar.getInstance().apply {
         set(Calendar.DAY_OF_MONTH, 1)
@@ -31,6 +53,48 @@ class DiaryListFragment : BaseBindingFragment<FragmentUserDiaryListBinding>(R.la
     private var entries: List<DiaryEntry> = emptyList()
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        binding.diaryList.layoutManager = LinearLayoutManager(requireContext())
+        headerBinding = ViewDiaryListHeaderBinding.inflate(layoutInflater, binding.diaryList, false)
+        footerBinding = ViewDiaryListFooterBinding.inflate(layoutInflater, binding.diaryList, false)
+        val diaries = DiaryEntryAdapter { id ->
+            rootNav().navigate(R.id.diaryDetailFragment, bundleOf("entryId" to id))
+        }
+        entryAdapter = diaries
+        binding.diaryList.adapter = ConcatAdapter(
+            FixedRowAdapter(header.root), diaries, FixedRowAdapter(footer.root)
+        )
+
+        val syncOwner = appContainer().session?.takeIf { it.role == UserRole.USER && !it.isLocal }?.id
+        header.btnSyncDiaries.isVisible = syncOwner != null
+        header.btnSyncDiaries.setOnClickListener { syncOwner?.let(syncVm::synchronize) }
+        header.btnEnrollExisting.isVisible = syncOwner != null
+        header.btnEnrollExisting.setOnClickListener {
+            if (syncOwner != null) MaterialAlertDialogBuilder(requireContext())
+                .setTitle("Đưa dữ liệu đã lưu vào hàng đợi?")
+                .setMessage("Thao tác áp dụng cho dữ liệu của tài khoản này trên máy. Xử lý xung đột nếu máy chủ đã có bản khác.")
+                .setNegativeButton("Hủy", null)
+                .setPositiveButton("Đưa vào hàng đợi") { _, _ -> syncVm.enrollExisting(syncOwner) }.show()
+        }
+        header.btnSyncProblems.isVisible = syncOwner != null
+        header.btnSyncProblems.setOnClickListener { syncOwner?.let(syncVm::loadBlocked) }
+        syncVm.busy.observe(viewLifecycleOwner) {
+            header.btnSyncDiaries.isEnabled = !it
+            header.btnSyncProblems.isEnabled = !it
+            header.btnEnrollExisting.isEnabled = !it
+        }
+        syncVm.blocked.observe(viewLifecycleOwner) { rows ->
+            if (rows != null && syncOwner != null) {
+                syncVm.consumeBlocked()
+                showSyncProblems(syncOwner, rows)
+            }
+        }
+        syncVm.notice.observe(viewLifecycleOwner) { notice ->
+            if (notice != null) {
+                syncVm.consumeNotice()
+                showMessage(notice.title, notice.message)
+            }
+        }
+
         selectedDay = savedInstanceState?.getLong("selectedDay")
             ?: System.currentTimeMillis()
         month.timeInMillis = savedInstanceState?.getLong("month")
@@ -41,24 +105,24 @@ class DiaryListFragment : BaseBindingFragment<FragmentUserDiaryListBinding>(R.la
             rootNav().navigate(R.id.diaryFormFragment, bundleOf("day" to selectedDay))
         }
         bindNotificationBell(binding.toolbar)
-        binding.btnReceivedShares.setOnClickListener { openSharing(SharingPage.RECEIVED) }
-        binding.btnDiaryTab.isSelected = true
-        binding.btnMomentTab.setOnClickListener {
+        header.btnReceivedShares.setOnClickListener { openSharing(SharingPage.RECEIVED) }
+        header.btnDiaryTab.isSelected = true
+        header.btnMomentTab.setOnClickListener {
             rootNav().navigate(R.id.momentListFragment)
         }
-        binding.btnPreviousMonth.setOnClickListener {
+        header.btnPreviousMonth.setOnClickListener {
             month.add(Calendar.MONTH, -1)
             selectedDay = month.timeInMillis
             renderCalendar()
             renderEntries()
         }
-        binding.btnNextMonth.setOnClickListener {
+        header.btnNextMonth.setOnClickListener {
             month.add(Calendar.MONTH, 1)
             selectedDay = month.timeInMillis
             renderCalendar()
             renderEntries()
         }
-        binding.btnTimeline.setOnClickListener {
+        footer.btnTimeline.setOnClickListener {
             val items = entries
                 .filter { DateUtils.sameDay(it.createdAt, selectedDay) }
                 .sortedBy { it.createdAt }
@@ -77,9 +141,40 @@ class DiaryListFragment : BaseBindingFragment<FragmentUserDiaryListBinding>(R.la
             renderEntries()
         }
     }
+    private fun showSyncProblems(owner: String, entries: List<SyncOutboxEntity>) {
+        if (entries.isEmpty()) {
+            showMessage("Hàng đợi đồng bộ", "Không có mục bị chặn cần xử lý.")
+            return
+        }
+        val labels = entries.map { row ->
+            val title = org.json.JSONObject(row.payload).optJSONObject("data")
+                ?.let { it.optString("title").ifBlank { it.optString("name") } }
+                .orEmpty().ifBlank { row.remoteId.take(8) }
+            "${row.kind} · $title"
+        }.toTypedArray()
+        MaterialAlertDialogBuilder(requireContext()).setTitle("Mục cần xử lý")
+            .setItems(labels) { _, index ->
+                val row = entries[index]
+                val code = row.problem.orEmpty().substringBefore(':')
+                val dialog = MaterialAlertDialogBuilder(requireContext())
+                    .setTitle(labels[index])
+                    .setMessage((row.problem ?: "Thao tác bị chặn.") + "\n\n" +
+                        if (code == "duplicate_day") "Sao chép nội dung cần giữ trước. Chọn bản máy chủ sẽ bỏ bản trùng trên máy."
+                        else "Nếu giữ bản máy, thay đổi sẽ được gửi lại khi bạn bấm Đồng bộ.")
+                    .setNegativeButton("Để sau", null)
+                if (code != "duplicate_day") {
+                    dialog.setPositiveButton("Giữ máy và thử lại") { _, _ -> syncVm.resolve(owner, row, "local") }
+                }
+                if (code == "stale_version" || code == "duplicate_day") {
+                    dialog.setNeutralButton("Dùng bản máy chủ") { _, _ -> syncVm.resolve(owner, row, "server") }
+                }
+                dialog.show()
+            }.setNegativeButton("Đóng", null).show()
+    }
+
     private fun renderCalendar() {
-        binding.tvMonth.text = DateUtils.format(month.timeInMillis, "'Tháng' M, yyyy")
-        val grid = binding.calendarGrid
+        header.tvMonth.text = DateUtils.format(month.timeInMillis, "'Tháng' M, yyyy")
+        val grid = header.calendarGrid
         grid.removeAllViews()
         listOf("T2", "T3", "T4", "T5", "T6", "T7", "CN").forEachIndexed { col, label ->
             grid.addView(cell(label, 0, col, 40, false, true))
@@ -122,14 +217,15 @@ class DiaryListFragment : BaseBindingFragment<FragmentUserDiaryListBinding>(R.la
             if (row > 0) { isClickable = true; isFocusable = true; isSelected = selected }
         }
     private fun renderEntries() {
-        binding.tvSelectedDate.text =
+        header.tvSelectedDate.text =
             DateUtils.format(selectedDay, "EEEE, dd 'tháng' M")
-        binding.entryContainer.removeAllViews()
+        footer.entryContainer.removeAllViews()
 
         val selectedEntries = entries
             .filter { DateUtils.sameDay(it.createdAt, selectedDay) }
             .sortedByDescending { it.updatedAt }
 
+        entryAdapter?.submitList(selectedEntries)
         if (selectedEntries.isEmpty()) {
             val box = LinearLayout(requireContext()).apply {
                 orientation = LinearLayout.VERTICAL
@@ -172,34 +268,36 @@ class DiaryListFragment : BaseBindingFragment<FragmentUserDiaryListBinding>(R.la
                     topMargin = dp(12)
                 }
             )
-            binding.entryContainer.addView(box)
+            footer.entryContainer.addView(box)
         }
 
-        selectedEntries.forEach { entry ->
-            val item = ViewCommonListItemBinding.inflate(
-                layoutInflater,
-                binding.entryContainer,
-                false
-            )
-            item.tvTitle.text = entry.title
-            item.tvSubtitle.text = listOfNotNull(
-                entry.mood,
-                entry.photoUris.takeIf { it.isNotEmpty() }
-                    ?.let { "${it.size} ảnh" }
-            ).joinToString(" · ")
-            item.root.setBackgroundResource(R.drawable.bg_nks_card_line)
-            item.root.layoutParams = LinearLayout.LayoutParams(-1, -2).apply {
-                bottomMargin = dp(12)
+    }
+
+    private class FixedRowAdapter(private val row: View) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+        override fun getItemCount() = 1
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+            val container = android.widget.FrameLayout(parent.context).apply {
+                layoutParams = RecyclerView.LayoutParams(-1, -2)
             }
-            item.root.setOnClickListener {
-                rootNav().navigate(
-                    R.id.diaryDetailFragment,
-                    bundleOf("entryId" to entry.id)
-                )
-            }
-            binding.entryContainer.addView(item.root)
+            return object : RecyclerView.ViewHolder(container) {}
+        }
+
+        override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+            val container = holder.itemView as android.widget.FrameLayout
+            if (row.parent === container) return
+            (row.parent as? ViewGroup)?.removeView(row)
+            container.addView(row, android.widget.FrameLayout.LayoutParams(-1, -2))
         }
     }
+
+    override fun onDestroyView() {
+        binding.diaryList.adapter = null
+        entryAdapter = null
+        headerBinding = null
+        footerBinding = null
+        super.onDestroyView()
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putLong("selectedDay", selectedDay); outState.putLong("month", month.timeInMillis)
         super.onSaveInstanceState(outState)

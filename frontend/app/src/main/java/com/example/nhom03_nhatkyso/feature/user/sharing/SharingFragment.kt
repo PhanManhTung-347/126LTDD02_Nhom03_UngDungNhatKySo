@@ -72,7 +72,12 @@ class SharingFragment : BaseBindingFragment<FragmentSharingBinding>(
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 try {
-                    val updates = appContainer().sharingRepository.observe(session)
+                    val repository = appContainer().sharingRepository
+                    val ref = route.ref
+                    val updates = if (ref != null && route.page in
+                        setOf(SharingPage.DETAIL, SharingPage.COMMENTS, SharingPage.WRITE)) {
+                        repository.observeDetail(session, ref)
+                    } else repository.observe(session)
                     val pageUpdates = if (route.page == SharingPage.DETAIL) updates.distinctUntilChanged { old, new ->
                         detailHeader(old) == detailHeader(new)
                     } else updates

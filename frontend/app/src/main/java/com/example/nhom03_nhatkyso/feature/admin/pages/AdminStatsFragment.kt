@@ -1,66 +1,157 @@
 package com.example.nhom03_nhatkyso.feature.admin.pages
 
 import android.widget.LinearLayout
+import androidx.lifecycle.lifecycleScope
+import com.example.nhom03_nhatkyso.NhatKySoApplication
 import com.example.nhom03_nhatkyso.R
-import com.example.nhom03_nhatkyso.feature.admin.*
-import java.util.Calendar
+import com.example.nhom03_nhatkyso.feature.admin.AdminChartPoint
+import com.example.nhom03_nhatkyso.feature.admin.AdminColors
+import com.example.nhom03_nhatkyso.feature.admin.AdminSnapshot
+import java.text.NumberFormat
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 
 class AdminStatsFragment : AdminPageFragment(R.layout.fragment_admin_stats) {
+
+    override val needsData = false
+
+    private data class DailyStats(
+        val day: String,
+        val accountsLastSeen: Int,
+        val backupsReady: Long,
+        val backupsFailed: Long
+    )
+
     override fun render(snapshot: AdminSnapshot?) {
-        val s = snapshot ?: return
-        content.removeAllViews()
         val days = if (vm.draft("statsDays", "7") == "30") 30 else 7
-        val filters = ui.row()
-        ui.add(content, filters, 0)
-        listOf(7, 30).forEach { period ->
-            filters.addView(ui.chip("$period ngày", period == days) {
-                vm.draft("statsDays", period.toString(), true)
-                render(s)
-            }, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = ui.dp(8) })
-        }
-        val now = System.currentTimeMillis()
-        val today = AdminDates.startOfDay(now)
-        val start = AdminDates.daysAgo(days - 1, today)
-        val visits = s.visits.filter { it.at in start..now }
-        val backups = s.backups.filter { it.createdAt in start..now }
-        val success = backups.count { it.status == BackupStatus.VALID }
-        ui.add(content, ui.text("${AdminDates.format(start, "dd/MM")} – ${AdminDates.format(now, "dd/MM/yyyy")}",
-            12f, AdminColors.secondary), 14)
-        ui.pair(content, Triple(s.users.size.toString(), "Tài khoản", AdminColors.navy),
-            Triple("+${s.users.count { it.joinedAt in start..now }}", "Đăng ký mới", AdminColors.violet))
-        val daily = (days - 1 downTo 0).map { offset ->
-            val from = AdminDates.daysAgo(offset, today)
-            val until = Calendar.getInstance().apply {
-                timeInMillis = from; add(Calendar.DAY_OF_YEAR, 1)
-            }.timeInMillis
-            from to visits.asSequence().filter { it.at >= from && it.at < until }
-                .map { it.userId }.distinct().count()
-        }
-        val points = if (days == 7) daily.map { (date, count) ->
-            AdminChartPoint(AdminDates.format(date, "EE"), count)
-        } else daily.chunked(5).mapIndexed { index, group ->
-            AdminChartPoint("Nhóm ${index + 1}", (group.sumOf { it.second } + group.size / 2) / group.size)
-        }
-        ui.activityChart(content, "Người dùng hoạt động",
-            if (days == 7) "Số người dùng theo ngày" else "Trung bình/ngày của mỗi nhóm 5 ngày", points)
-        val card = ui.card(content)
-        ui.add(card, ui.text("Sao lưu trong kỳ", 17f, AdminColors.navy, true), 0)
-        statRow(card, "Tỷ lệ hợp lệ", if (backups.isEmpty()) "—" else "${success * 100 / backups.size}%")
-        statRow(card, "Bản lỗi / tổng bản", "${backups.size - success} / ${backups.size}")
-        statRow(card, "Dung lượng đang lưu", "${AdminRules.usedMb(s)} MB")
-        ui.action(content, "Xem các lượt thất bại", AdminColors.soft) {
-            vm.draft("backupFilter", "Lỗi", true); vm.go("backups", true)
-        }.setTextColor(AdminColors.navy)
-        val note = ui.card(content, AdminColors.soft)
-        ui.add(note, ui.text("Phạm vi thống kê", 14f, AdminColors.navy, true), 0)
-        ui.add(note, ui.text("Dữ liệu tổng hợp; không thống kê cảm xúc, vị trí hoặc nội dung nhật ký của từng người.",
-            12f, AdminColors.secondary))
+        load(days)
     }
 
-    private fun statRow(parent: LinearLayout, label: String, value: String) {
-        val row = ui.row()
-        row.addView(ui.text(label, 13f, AdminColors.secondary), LinearLayout.LayoutParams(0, -2, 1f))
-        row.addView(ui.text(value, 13f, AdminColors.navy, true))
-        ui.add(parent, row, 12)
+    private fun load(days: Int) {
+        content.removeAllViews()
+
+        val container = (requireActivity().application as NhatKySoApplication).container
+        val adminId = container.session?.id
+        if (adminId == null) {
+            ui.add(content, ui.text("Hãy đăng nhập lại bằng tài khoản quản trị."), 0)
+            return
+        }
+
+        val filters = ui.row()
+        val chips = listOf(7, 30).map { period ->
+            ui.chip("$period ngày", selected = period == days) {
+                vm.draft("statsDays", period.toString(), true)
+                load(period)
+            }.also { chip ->
+                filters.addView(
+                    chip,
+                    LinearLayout.LayoutParams(-2, -2).apply {
+                        marginEnd = ui.dp(8)
+                    }
+                )
+                chip.isEnabled = false
+            }
+        }
+        ui.add(content, filters, 0)
+
+        val results = ui.column()
+        ui.add(content, results)
+        ui.add(results, ui.text("Đang tải thống kê…"), 0)
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val rows = vm.statistics(adminId, days)
+                val stats = List(rows.length()) { index ->
+                    val row = rows.getJSONObject(index)
+                    DailyStats(
+                        day = row.getString("day"),
+                        accountsLastSeen = row.getInt("usersLastSeen"),
+                        backupsReady = row.getLong("backupsReady"),
+                        backupsFailed = row.getLong("backupsFailed")
+                    )
+                }
+
+                results.removeAllViews()
+                if (stats.isEmpty()) {
+                    ui.add(results, ui.text("Server chưa trả dữ liệu thống kê."), 0)
+                } else {
+                    showStats(results, stats, days)
+                }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                results.removeAllViews()
+                ui.add(
+                    results,
+                    ui.text(error.message ?: "Không tải được thống kê."),
+                    0
+                )
+            }
+
+            ui.action(results, "Tải lại") { load(days) }
+            chips.forEach { it.isEnabled = true }
+        }
+    }
+
+    private fun showStats(
+        parent: LinearLayout,
+        stats: List<DailyStats>,
+        days: Int
+    ) {
+        val first = dayLabel(stats.first().day, includeYear = true)
+        val last = dayLabel(stats.last().day, includeYear = true)
+        ui.add(parent, ui.text("$first – $last · UTC", 13f, AdminColors.secondary), 0)
+
+        val ready = stats.sumOf { it.backupsReady }
+        val failed = stats.sumOf { it.backupsFailed }
+        val total = ready + failed
+
+        ui.pair(
+            parent,
+            Triple(ready.toString(), "Bản sao lưu thành công", AdminColors.green),
+            Triple(failed.toString(), "Bản sao lưu lỗi", AdminColors.red)
+        )
+
+        val percentage = if (total == 0L) {
+            "Chưa có bản sao lưu trong kỳ"
+        } else {
+            NumberFormat.getPercentInstance().apply {
+                maximumFractionDigits = 1
+            }.format(ready.toDouble() / total.toDouble())
+        }
+        ui.metric(parent, percentage, "Tỷ lệ sao lưu thành công", AdminColors.navy)
+
+        val points = if (days == 7) {
+            stats.map { day ->
+                AdminChartPoint(dayLabel(day.day), day.accountsLastSeen)
+            }
+        } else {
+            stats.chunked(5).map { group ->
+                AdminChartPoint(
+                    dayLabel(group.first().day),
+                    group.maxOf { it.accountsLastSeen }
+                )
+            }
+        }
+
+        val caption = if (days == 7) {
+            "Số tài khoản theo ngày ghi nhận lần hoạt động gần nhất"
+        } else {
+            "Mức cao nhất trong mỗi nhóm 5 ngày. Nhãn là ngày đầu nhóm."
+        }
+        ui.activityChart(parent, "Lần hoạt động gần nhất", caption, points)
+
+        ui.action(parent, "Mở danh sách bản sao lưu lỗi") {
+            vm.draft("remoteBackupStatus", "FAILED", true)
+            vm.go("backups", true)
+        }
+    }
+
+    private fun dayLabel(isoDay: String, includeYear: Boolean = false): String {
+        val parts = isoDay.split('-')
+        if (parts.size != 3) return isoDay
+
+        val date = "${parts[2]}/${parts[1]}"
+        return if (includeYear) "$date/${parts[0]}" else date
     }
 }

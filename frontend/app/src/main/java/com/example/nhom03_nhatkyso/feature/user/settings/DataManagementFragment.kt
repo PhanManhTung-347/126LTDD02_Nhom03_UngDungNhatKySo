@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.example.nhom03_nhatkyso.R
 import com.example.nhom03_nhatkyso.core.ui.*
@@ -40,6 +41,10 @@ class DataManagementFragment : BaseBindingFragment<FragmentUserDataManagementBin
         restoreUri = savedInstanceState?.getString("restoreUri")?.let(Uri::parse)
         listenNksDialog(RESTORE_KEY) { restoreUri?.let(::restore) }
         listenNksDialog(CLEAR_KEY) { clearAll() }
+        binding.itemCloud.root.isVisible = appContainer().session?.let { !it.isLocal } == true
+        binding.itemCloud.tvTitle.text = "Dữ liệu trên máy chủ"
+        binding.itemCloud.tvSubtitle.text = "Sao lưu, phục hồi và dung lượng"
+        binding.itemCloud.root.setOnClickListener { rootNav().navigate(R.id.cloudToolsFragment) }
         binding.itemExport.tvTitle.text = "Sao lưu ra tệp"
         binding.itemExport.tvSubtitle.text = "Lưu một bản sao vào tệp"
         binding.itemExport.root.setOnClickListener { rootNav().navigate(R.id.backupPreviewFragment) }

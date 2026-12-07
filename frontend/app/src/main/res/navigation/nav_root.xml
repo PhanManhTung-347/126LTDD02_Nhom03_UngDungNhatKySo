@@ -5,6 +5,7 @@
   <fragment android:id="@+id/loginFragment" android:name="com.example.nhom03_nhatkyso.feature.auth.LoginFragment" />
   <fragment android:id="@+id/registerFragment" android:name="com.example.nhom03_nhatkyso.feature.auth.RegisterFragment" />
   <fragment android:id="@+id/forgotPasswordFragment" android:name="com.example.nhom03_nhatkyso.feature.auth.ForgotPasswordFragment" />
+  <fragment android:id="@+id/userOtpFragment" android:name="com.example.nhom03_nhatkyso.feature.auth.UserOtpFragment" />
   <fragment android:id="@+id/userShellFragment" android:name="com.example.nhom03_nhatkyso.feature.user.UserShellFragment" />
   <fragment android:id="@+id/diaryFormFragment" android:name="com.example.nhom03_nhatkyso.feature.user.diary.DiaryFormFragment" />
   <fragment android:id="@+id/diaryDetailFragment" android:name="com.example.nhom03_nhatkyso.feature.user.diary.DiaryDetailFragment" />
@@ -25,6 +26,7 @@
   <fragment android:id="@+id/activityCategoryListFragment" android:name="com.example.nhom03_nhatkyso.feature.user.category.ActivityCategoryListFragment" />
   <fragment android:id="@+id/activityCategoryFormFragment" android:name="com.example.nhom03_nhatkyso.feature.user.category.ActivityCategoryFormFragment" />
   <fragment android:id="@+id/securitySettingsFragment" android:name="com.example.nhom03_nhatkyso.feature.user.settings.SecuritySettingsFragment" />
+  <fragment android:id="@+id/cloudToolsFragment" android:name="com.example.nhom03_nhatkyso.feature.user.settings.CloudToolsFragment" />
   <fragment android:id="@+id/dataManagementFragment" android:name="com.example.nhom03_nhatkyso.feature.user.settings.DataManagementFragment" />
   <fragment android:id="@+id/backupPreviewFragment" android:name="com.example.nhom03_nhatkyso.feature.user.settings.BackupPreviewFragment" />
   <fragment android:id="@+id/diaryTrashFragment" android:name="com.example.nhom03_nhatkyso.feature.user.settings.DiaryTrashFragment" />

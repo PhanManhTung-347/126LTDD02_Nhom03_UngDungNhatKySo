@@ -1,5 +1,9 @@
 package com.example.nhom03_nhatkyso.feature.auth
 
+import com.example.nhom03_nhatkyso.feature.auth.viewmodel.AuthAction
+
+import com.example.nhom03_nhatkyso.feature.auth.viewmodel.AuthViewModel
+
 import com.example.nhom03_nhatkyso.core.validation.*
 
 import android.os.Bundle
@@ -29,6 +33,7 @@ class RegisterFragment : BaseBindingFragment<FragmentAuthRegisterBinding>(R.layo
                 binding.edtPassword.text.toString(), binding.edtConfirmPassword.text.toString(), termsAccepted)
         }
         vm.state.observe(viewLifecycleOwner) { state ->
+            binding.edtEmail.isEnabled = !state.busy
             binding.btnRegister.isEnabled = !state.busy
             binding.tvError.text = state.errors["terms"] ?: state.message.orEmpty()
             binding.tilDisplayName.error = state.errors["name"]
@@ -37,7 +42,10 @@ class RegisterFragment : BaseBindingFragment<FragmentAuthRegisterBinding>(R.layo
             binding.tilConfirmPassword.error = state.errors["confirm"]
             if (state.action == AuthAction.REGISTER) {
                 vm.consumeAction()
-                showMessage("Đã tạo tài khoản demo", "Bạn có thể đăng nhập bằng thông tin vừa nhập. Tài khoản demo được lưu trên thiết bị. Chưa tạo tài khoản trên backend.") { findNavController().popBackStack() }
+                findNavController().navigate(
+                    R.id.userOtpFragment,
+                    UserOtpFragment.args(binding.edtEmail.text.toString().trim(), "verify")
+                )
             }
         }
     }

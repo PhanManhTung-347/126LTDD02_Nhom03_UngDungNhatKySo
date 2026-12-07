@@ -13,6 +13,30 @@ import kotlinx.coroutines.launch
 class AdminViewModel(app: Application, private val saved: SavedStateHandle) : AndroidViewModel(app) {
     private val repository: AdminRepository = LocalAdminRepository(app)
     private val container = (app as com.example.nhom03_nhatkyso.NhatKySoApplication).container
+    private val api = container.adminApiRepository
+
+    internal suspend fun overview(owner: String) = api.overview(owner)
+    internal suspend fun accounts(owner: String, query: String, offset: Int, limit: Int, locked: Boolean?) =
+        api.accounts(owner, query, offset, limit, locked)
+    internal suspend fun setLocked(owner: String, id: String, locked: Boolean, reason: String) =
+        api.setLocked(owner, id, locked, reason)
+    internal suspend fun account(owner: String, id: String) = api.account(owner, id)
+    internal suspend fun revokeDevice(owner: String, accountId: String, sessionId: String) =
+        api.revokeDevice(owner, accountId, sessionId)
+    internal suspend fun audit(owner: String, limit: Int, before: Long?, keyword: String) =
+        api.audit(owner, limit, before, keyword)
+    internal suspend fun auditEvent(owner: String, id: String) = api.auditEvent(owner, id)
+    internal suspend fun backups(owner: String, offset: Int, limit: Int, accountId: String?, status: String) =
+        api.backups(owner, offset, limit, accountId, status)
+    internal suspend fun backup(owner: String, id: String) = api.backup(owner, id)
+    internal suspend fun retryBackup(owner: String, id: String) = api.retryBackup(owner, id)
+    internal suspend fun deleteBackup(owner: String, id: String) = api.deleteBackup(owner, id)
+    internal suspend fun statistics(owner: String, days: Int) = api.statistics(owner, days)
+    internal suspend fun policy(owner: String) = api.policy(owner)
+    internal suspend fun updatePolicy(owner: String, policy: org.json.JSONObject) = api.updatePolicy(owner, policy)
+    internal suspend fun changePassword(owner: String, current: String, next: String) =
+        api.changePassword(owner, current, next)
+
     private val auth = container.demoAdminAuth
     private var authenticated = container.session?.role == com.example.nhom03_nhatkyso.domain.model.UserRole.ADMIN
     private val mutableData = MutableLiveData<AdminSnapshot?>()
@@ -25,7 +49,7 @@ class AdminViewModel(app: Application, private val saved: SavedStateHandle) : An
     init {
         saved["route"] = when {
             authenticated -> saved.get<String>("route")?.takeUnless { it in listOf("login", "otp", "recover") } ?: "dashboard"
-            auth.hasPendingChallenge() -> "otp"
+            container.backendSessions.hasAdminChallenge() -> "otp"
             else -> "login"
         }
         if (!authenticated) saved["stack"] = arrayListOf<String>()
@@ -64,17 +88,16 @@ class AdminViewModel(app: Application, private val saved: SavedStateHandle) : An
         auth.begin(email, password); navigate("otp", true)
     }
     fun otp(code: String) = task {
-        require(code.matches(Regex("[0-9]{6}"))) { "Nhập đủ 6 chữ số xác thực." }
-        auth.verifyOtp(code)
-        container.session = com.example.nhom03_nhatkyso.domain.model.UserSession(
-            "admin.demo", "Quản trị viên", DemoAdminAuth.EMAIL,
-            com.example.nhom03_nhatkyso.domain.model.UserRole.ADMIN, isLocal = false)
+        require(code.matches(Regex("[0-9]{6}"))) {
+            "Nhập đủ 6 chữ số xác thực."
+        }
+
+        val adminSession = container.backendSessions.verifyAdmin(code)
+
+        container.session = adminSession
         authenticated = true
         navigate("dashboard", true)
         mutableData.value = repository.load()
-        try { mutableData.value = repository.record("Đăng nhập", "Xác minh bằng OTP demo") }
-        catch (cancel: CancellationException) { throw cancel }
-        catch (_: Exception) { mutableMessage.value = "Đã đăng nhập; chưa ghi được nhật ký quản trị." }
     }
     fun reload() = task { check(authenticated); mutableData.value = repository.load() }
     fun changePassword(current: String, next: String, repeat: String, code: String, recovery: Boolean) = task {

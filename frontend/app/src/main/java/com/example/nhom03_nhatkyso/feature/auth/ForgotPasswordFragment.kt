@@ -1,5 +1,9 @@
 package com.example.nhom03_nhatkyso.feature.auth
 
+import com.example.nhom03_nhatkyso.feature.auth.viewmodel.AuthAction
+
+import com.example.nhom03_nhatkyso.feature.auth.viewmodel.AuthViewModel
+
 import com.example.nhom03_nhatkyso.core.validation.*
 
 import android.os.Bundle
@@ -21,12 +25,16 @@ class ForgotPasswordFragment : BaseBindingFragment<FragmentAuthForgotPasswordBin
         binding.btnLogin.setOnClickListener { findNavController().popBackStack() }
         binding.btnSend.setOnClickListener { vm.forgot(binding.edtEmail.text.toString().trim()) }
         vm.state.observe(viewLifecycleOwner) { state ->
+            binding.edtEmail.isEnabled = !state.busy
             binding.btnSend.isEnabled = !state.busy
             binding.tilEmail.error = state.errors["email"]
             binding.tvError.text = state.message.orEmpty()
             if (state.action == AuthAction.RESET) {
                 vm.consumeAction()
-                showMessage("Đã tiếp nhận yêu cầu", "Hãy kiểm tra email để xem hướng dẫn khôi phục mật khẩu.")
+                findNavController().navigate(
+                    R.id.userOtpFragment,
+                    UserOtpFragment.args(binding.edtEmail.text.toString().trim(), "reset")
+                )
             }
         }
     }

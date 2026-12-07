@@ -7,7 +7,7 @@ import com.example.nhom03_nhatkyso.AppContainer
 import com.example.nhom03_nhatkyso.R
 import com.example.nhom03_nhatkyso.core.utils.DateUtils
 import com.example.nhom03_nhatkyso.core.validation.ImageValidation
-import com.example.nhom03_nhatkyso.data.local.room.LocalMetadata
+import com.example.nhom03_nhatkyso.data.local.room.entity.LocalMetadata
 import com.example.nhom03_nhatkyso.domain.model.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first

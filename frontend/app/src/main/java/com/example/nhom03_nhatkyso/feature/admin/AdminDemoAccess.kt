@@ -10,8 +10,11 @@ import com.example.nhom03_nhatkyso.domain.model.UserRole
 object AdminDemoAccess {
     const val ENABLED = false
     fun allowed(context: Context): Boolean {
-        val c = (context.applicationContext as NhatKySoApplication).container
-        return c.session?.role == UserRole.ADMIN || c.demoAdminAuth.hasPendingChallenge()
+        val container =
+            (context.applicationContext as NhatKySoApplication).container
+
+        return container.session?.role == UserRole.ADMIN ||
+                container.backendSessions.hasAdminChallenge()
     }
     fun openAdmin(fragment: Fragment) {
         val c = (fragment.requireContext().applicationContext as NhatKySoApplication).container

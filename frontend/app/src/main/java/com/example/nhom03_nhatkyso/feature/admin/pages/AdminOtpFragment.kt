@@ -31,8 +31,15 @@ class AdminOtpFragment : AdminPageFragment(R.layout.fragment_admin_otp) {
         }
         ui.action(content, "Xác nhận đăng nhập") { vm.otp(code.text.toString()) }
         val note = ui.card(content, AdminColors.soft)
-        ui.add(note, ui.text("Xác minh trong bản demo", 14f, AdminColors.navy, true), 0)
-        ui.add(note, ui.text("Mã thử: ${DemoAdminAuth.OTP} · có hiệu lực 2 phút kể từ khi nhập đúng mật khẩu. Đây là mã mô phỏng, không có SMS hoặc email được gửi.", 12f, AdminColors.secondary))
+        ui.add(note, ui.text("Mã xác thực", 14f, AdminColors.navy, true), 0)
+        ui.add(
+            note,
+            ui.text(
+                "Nhập mã 6 số do máy chủ cấp. Khi thử ở chế độ demo, mã hiển thị trong console của backend.",
+                12f,
+                AdminColors.secondary
+            )
+        )
         ui.action(content, "Quay lại đăng nhập", AdminColors.soft) {
             SessionNavigator.logout(requireActivity())
         }.setTextColor(AdminColors.navy)
