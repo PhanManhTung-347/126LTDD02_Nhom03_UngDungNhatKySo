@@ -41,7 +41,7 @@ class SharingEngagementFragment : BaseBindingFragment<FragmentSharingEngagementB
         val ownerOnly = arguments?.getBoolean("ownerOnly") == true
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                appContainer().sharingRepository.observe(session)
+                appContainer().sharingRepository.observeDetail(session, ref)
                     .map { state ->
                         val active = state.sent.firstOrNull { it.access.ref == ref }
                             ?: state.received.firstOrNull { !ownerOnly && it.access.ref == ref }
