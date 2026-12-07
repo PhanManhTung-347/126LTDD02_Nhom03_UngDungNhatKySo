@@ -54,7 +54,9 @@ class ProfilePhotoStore(context: Context) {
     }
 
     suspend fun readAvatar(path: String): Bitmap? = withContext(Dispatchers.IO) {
-        val file = ownedFile(path) ?: return@withContext null
+        val file = ownedFile(path) ?: File(path).canonicalFile.takeIf {
+            it.isFile && it.path.startsWith(File(app.filesDir, "diary_media").canonicalPath + File.separator)
+        } ?: return@withContext null
         BitmapFactory.decodeFile(file.absolutePath, BitmapFactory.Options().apply { inSampleSize = 2 })
     }
 

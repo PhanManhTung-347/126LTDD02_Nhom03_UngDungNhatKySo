@@ -5,6 +5,7 @@ import com.example.nhom03_nhatkyso.data.local.backup.ActivityStore
 import com.example.nhom03_nhatkyso.data.local.backup.BackupCodec
 import com.example.nhom03_nhatkyso.data.local.backup.LocalSnapshot
 import com.example.nhom03_nhatkyso.domain.model.*
+import com.example.nhom03_nhatkyso.data.local.room.entity.*
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
@@ -86,6 +87,8 @@ internal class RoomPersonalStore(internal val db: NhatKySoDatabase, private val 
         db.profiles().insertAll(data.profiles.map(::ProfileEntity))
         db.metadata().put(LocalMetadata(IMPORT_MARK, "1"))
     }
+
+    internal suspend fun publishCurrent() = publish(db.withTransaction { readTables() })
 
     private suspend fun readTables() = LocalSnapshot(
         db.diaries().all().map { it.value },
